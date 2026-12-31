@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="900" viewBox="0 0 1080 900" role="img" aria-labelledby="title desc">
+<title id="title">Input authorization windows</title><desc id="desc">Six rows showing 3 consecutive input authorization windows around the score 20, 50, 100, 200 and 300 transitions and the alternating phase. Discrete ticks, endpoints and midpoints are modeled. Time in each row starts at the first plotted eligible tick.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="900.00" rx="0" fill="#FFFFFF"/>
+<rect x="1.00" y="1.00" width="1078.00" height="898.00" rx="16" fill="#FAFCFE" stroke="#DCE5EC" stroke-width="1"/>
+<text x="40.00" y="49.00" font-size="32" font-weight="700" fill="#172E43" text-anchor="start">Authorization windows across speed changes</text>
+<text x="40.00" y="80.00" font-size="17" font-weight="400" fill="#506579" text-anchor="start">Each row shows three consecutive windows, at the same time scale</text>
+<line x1="40.00" y1="115.00" x2="82.00" y2="115.00" stroke="#087F73" stroke-width="6" stroke-linecap="round"/>
+<circle cx="46.00" cy="115.00" r="3" fill="#087F73"/>
+<circle cx="76.00" cy="115.00" r="3" fill="#087F73"/>
+<text x="94.00" y="121.00" font-size="15" font-weight="550" fill="#506579" text-anchor="start">Eligible ticks</text>
+<path d="M 300 109 L 306 115 L 300 121 L 294 115 Z" fill="#2864A6" stroke="#2864A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314.00" y="121.00" font-size="15" font-weight="550" fill="#506579" text-anchor="start">Scheduled midpoint</text>
+<line x1="520.00" y1="115.00" x2="562.00" y2="115.00" stroke="#73879A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="574.00" y="121.00" font-size="15" font-weight="550" fill="#506579" text-anchor="start">Interval between midpoints</text>
+<line x1="290.00" y1="157.00" x2="290.00" y2="742.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="290.00" y="765.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">0</text>
+<line x1="469.15" y1="157.00" x2="469.15" y2="742.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="469.15" y="765.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">400</text>
+<line x1="648.30" y1="157.00" x2="648.30" y2="742.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="648.30" y="765.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">800</text>
+<line x1="827.45" y1="157.00" x2="827.45" y2="742.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="827.45" y="765.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">1200</text>
+<line x1="1006.61" y1="157.00" x2="1006.61" y2="742.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="1006.61" y="765.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">1600</text>
+<text x="40.00" y="190.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">At score 20</text>
+<text x="40.00" y="213.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">8 → 10 phase units/tick</text>
+<rect x="287.00" y="190.00" width="140.50" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="197.00" x2="424.50" y2="197.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="364.72" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="379.67" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="394.61" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="409.55" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="424.50" cy="197.00" r="3" fill="#087F73"/>
+<path d="M 357.249 190 L 364.249 197 L 357.249 204 L 350.249 197 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="357.25" y="182.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 19</text>
+<rect x="570.94" y="190.00" width="110.61" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="573.94" y1="197.00" x2="678.55" y2="197.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="573.94" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="588.88" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="603.83" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="618.77" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="633.72" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="648.66" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="663.61" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="678.55" cy="197.00" r="3" fill="#087F73"/>
+<path d="M 626.245 190 L 633.245 197 L 626.245 204 L 619.245 197 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="626.25" y="182.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 20</text>
+<rect x="810.05" y="190.00" width="110.61" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="813.05" y1="197.00" x2="917.66" y2="197.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="813.05" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="827.99" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="842.94" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="857.88" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="872.82" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="887.77" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="902.71" cy="197.00" r="3" fill="#087F73"/>
+<circle cx="917.66" cy="197.00" r="3" fill="#087F73"/>
+<path d="M 865.3525555555555 190 L 872.3525555555555 197 L 865.3525555555555 204 L 858.3525555555555 197 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="865.35" y="182.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 21</text>
+<line x1="357.25" y1="207.00" x2="357.25" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="626.25" y1="207.00" x2="626.25" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="357.25" y1="221.00" x2="626.25" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="449.75" y="210.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="491.75" y="226.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">600.6 ms</text>
+<line x1="626.25" y1="207.00" x2="626.25" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="865.35" y1="207.00" x2="865.35" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="626.25" y1="221.00" x2="865.35" y2="221.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="703.80" y="210.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="745.80" y="226.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">533.9 ms</text>
+<line x1="40.00" y1="242.00" x2="1040.00" y2="242.00" stroke="#DCE5EC" stroke-width="0.7" stroke-linecap="round"/>
+<text x="40.00" y="284.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">At score 50</text>
+<text x="40.00" y="307.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">10 → 12 phase units/tick</text>
+<rect x="287.00" y="284.00" width="110.61" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="291.00" x2="394.61" y2="291.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="364.72" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="379.67" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="394.61" cy="291.00" r="3" fill="#087F73"/>
+<path d="M 342.30477777777776 284 L 349.30477777777776 291 L 342.30477777777776 298 L 335.30477777777776 291 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342.30" y="276.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 49</text>
+<rect x="511.16" y="284.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="514.16" y1="291.00" x2="603.83" y2="291.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="514.16" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="529.11" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="544.05" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="559.00" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="573.94" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="588.88" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="603.83" cy="291.00" r="3" fill="#087F73"/>
+<path d="M 558.996 284 L 565.996 291 L 558.996 298 L 551.996 291 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="559.00" y="276.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 50</text>
+<rect x="720.38" y="284.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="723.38" y1="291.00" x2="813.05" y2="291.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="723.38" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="738.33" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="753.27" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="768.22" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="783.16" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="798.10" cy="291.00" r="3" fill="#087F73"/>
+<circle cx="813.05" cy="291.00" r="3" fill="#087F73"/>
+<path d="M 768.2151111111111 284 L 775.2151111111111 291 L 768.2151111111111 298 L 761.2151111111111 291 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768.22" y="276.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 51</text>
+<line x1="342.30" y1="301.00" x2="342.30" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="559.00" y1="301.00" x2="559.00" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="342.30" y1="315.00" x2="559.00" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="408.65" y="304.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="450.65" y="320.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">483.8 ms</text>
+<line x1="559.00" y1="301.00" x2="559.00" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="768.22" y1="301.00" x2="768.22" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="559.00" y1="315.00" x2="768.22" y2="315.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="621.61" y="304.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="663.61" y="320.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">467.1 ms</text>
+<line x1="40.00" y1="336.00" x2="1040.00" y2="336.00" stroke="#DCE5EC" stroke-width="0.7" stroke-linecap="round"/>
+<text x="40.00" y="378.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">At score 100</text>
+<text x="40.00" y="401.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">12 → 13 phase units/tick</text>
+<rect x="287.00" y="378.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="385.00" x2="379.67" y2="385.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="364.72" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="379.67" cy="385.00" r="3" fill="#087F73"/>
+<path d="M 334.8326666666667 378 L 341.8326666666667 385 L 334.8326666666667 392 L 327.8326666666667 385 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="334.83" y="370.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 99</text>
+<rect x="481.27" y="378.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="484.27" y1="385.00" x2="573.94" y2="385.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="484.27" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="499.22" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="514.16" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="529.11" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="544.05" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="559.00" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="573.94" cy="385.00" r="3" fill="#087F73"/>
+<path d="M 529.1075555555556 378 L 536.1075555555556 385 L 529.1075555555556 392 L 522.1075555555556 385 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="529.11" y="370.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 100</text>
+<rect x="675.55" y="378.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="678.55" y1="385.00" x2="768.22" y2="385.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="678.55" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="693.49" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="708.44" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="723.38" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="738.33" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="753.27" cy="385.00" r="3" fill="#087F73"/>
+<circle cx="768.22" cy="385.00" r="3" fill="#087F73"/>
+<path d="M 723.3824444444444 378 L 730.3824444444444 385 L 723.3824444444444 392 L 716.3824444444444 385 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="723.38" y="370.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 101</text>
+<line x1="334.83" y1="395.00" x2="334.83" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="529.11" y1="395.00" x2="529.11" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="334.83" y1="409.00" x2="529.11" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="389.97" y="398.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="431.97" y="414.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">433.8 ms</text>
+<line x1="529.11" y1="395.00" x2="529.11" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="723.38" y1="395.00" x2="723.38" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="529.11" y1="409.00" x2="723.38" y2="409.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="584.25" y="398.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="626.25" y="414.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">433.8 ms</text>
+<line x1="40.00" y1="430.00" x2="1040.00" y2="430.00" stroke="#DCE5EC" stroke-width="0.7" stroke-linecap="round"/>
+<text x="40.00" y="472.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">At score 200</text>
+<text x="40.00" y="495.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">13 → 17 → 13</text>
+<rect x="287.00" y="472.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="479.00" x2="379.67" y2="479.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="364.72" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="379.67" cy="479.00" r="3" fill="#087F73"/>
+<path d="M 334.8326666666667 472 L 341.8326666666667 479 L 334.8326666666667 486 L 327.8326666666667 479 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="334.83" y="464.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 199</text>
+<rect x="481.27" y="472.00" width="65.78" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="484.27" y1="479.00" x2="544.05" y2="479.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="484.27" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="499.22" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="514.16" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="529.11" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="544.05" cy="479.00" r="3" fill="#087F73"/>
+<path d="M 514.1633333333333 472 L 521.1633333333333 479 L 514.1633333333333 486 L 507.1633333333333 479 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="514.16" y="464.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 200</text>
+<rect x="630.72" y="472.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="633.72" y1="479.00" x2="723.38" y2="479.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="633.72" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="648.66" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="663.61" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="678.55" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="693.49" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="708.44" cy="479.00" r="3" fill="#087F73"/>
+<circle cx="723.38" cy="479.00" r="3" fill="#087F73"/>
+<path d="M 678.5497777777778 472 L 685.5497777777778 479 L 678.5497777777778 486 L 671.5497777777778 479 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="678.55" y="464.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 201</text>
+<line x1="334.83" y1="489.00" x2="334.83" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="514.16" y1="489.00" x2="514.16" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="334.83" y1="503.00" x2="514.16" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="382.50" y="492.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="424.50" y="508.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">400.4 ms</text>
+<line x1="514.16" y1="489.00" x2="514.16" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="678.55" y1="489.00" x2="678.55" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="514.16" y1="503.00" x2="678.55" y2="503.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="554.36" y="492.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="596.36" y="508.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">367.0 ms</text>
+<line x1="40.00" y1="524.00" x2="1040.00" y2="524.00" stroke="#DCE5EC" stroke-width="0.7" stroke-linecap="round"/>
+<text x="40.00" y="566.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">Alternating section</text>
+<text x="40.00" y="589.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">17 → 13 → 17</text>
+<rect x="287.00" y="566.00" width="65.78" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="573.00" x2="349.78" y2="573.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="573.00" r="3" fill="#087F73"/>
+<path d="M 319.8884444444444 566 L 326.8884444444444 573 L 319.8884444444444 580 L 312.8884444444444 573 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="319.89" y="558.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 200</text>
+<rect x="436.44" y="566.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="439.44" y1="573.00" x2="529.11" y2="573.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="439.44" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="454.39" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="469.33" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="484.27" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="499.22" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="514.16" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="529.11" cy="573.00" r="3" fill="#087F73"/>
+<path d="M 484.2748888888889 566 L 491.2748888888889 573 L 484.2748888888889 580 L 477.2748888888889 573 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484.27" y="558.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 201</text>
+<rect x="630.72" y="566.00" width="65.78" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="633.72" y1="573.00" x2="693.49" y2="573.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="633.72" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="648.66" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="663.61" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="678.55" cy="573.00" r="3" fill="#087F73"/>
+<circle cx="693.49" cy="573.00" r="3" fill="#087F73"/>
+<path d="M 663.6055555555556 566 L 670.6055555555556 573 L 663.6055555555556 580 L 656.6055555555556 573 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="663.61" y="558.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 202</text>
+<line x1="319.89" y1="583.00" x2="319.89" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="484.27" y1="583.00" x2="484.27" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="319.89" y1="597.00" x2="484.27" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="360.08" y="586.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="402.08" y="602.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">367.0 ms</text>
+<line x1="484.27" y1="583.00" x2="484.27" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="663.61" y1="583.00" x2="663.61" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="484.27" y1="597.00" x2="663.61" y2="597.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="531.94" y="586.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="573.94" y="602.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">400.4 ms</text>
+<line x1="40.00" y1="618.00" x2="1040.00" y2="618.00" stroke="#DCE5EC" stroke-width="0.7" stroke-linecap="round"/>
+<text x="40.00" y="660.00" font-size="19" font-weight="700" fill="#172E43" text-anchor="start">At score 300</text>
+<text x="40.00" y="683.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">13 → 14 phase units/tick</text>
+<rect x="287.00" y="660.00" width="95.67" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="290.00" y1="667.00" x2="379.67" y2="667.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="290.00" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="304.94" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="319.89" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="334.83" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="349.78" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="364.72" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="379.67" cy="667.00" r="3" fill="#087F73"/>
+<path d="M 334.8326666666667 660 L 341.8326666666667 667 L 334.8326666666667 674 L 327.8326666666667 667 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="334.83" y="652.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 299</text>
+<rect x="466.33" y="660.00" width="80.72" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="469.33" y1="667.00" x2="544.05" y2="667.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="469.33" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="484.27" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="499.22" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="514.16" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="529.11" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="544.05" cy="667.00" r="3" fill="#087F73"/>
+<path d="M 506.6912222222222 660 L 513.6912222222222 667 L 506.6912222222222 674 L 499.6912222222222 667 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.69" y="652.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 300</text>
+<rect x="645.66" y="660.00" width="80.72" height="14.00" rx="4" fill="#DDF3EE"/>
+<line x1="648.66" y1="667.00" x2="723.38" y2="667.00" stroke="#087F73" stroke-width="2" stroke-linecap="round"/>
+<circle cx="648.66" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="663.61" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="678.55" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="693.49" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="708.44" cy="667.00" r="3" fill="#087F73"/>
+<circle cx="723.38" cy="667.00" r="3" fill="#087F73"/>
+<path d="M 686.021888888889 660 L 693.021888888889 667 L 686.021888888889 674 L 679.021888888889 667 Z" fill="#2864A6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686.02" y="652.00" font-size="14" font-weight="600" fill="#172E43" text-anchor="middle">Score 301</text>
+<line x1="334.83" y1="677.00" x2="334.83" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="506.69" y1="677.00" x2="506.69" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="334.83" y1="691.00" x2="506.69" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="378.76" y="680.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="420.76" y="696.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">383.7 ms</text>
+<line x1="506.69" y1="677.00" x2="506.69" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="686.02" y1="677.00" x2="686.02" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<line x1="506.69" y1="691.00" x2="686.02" y2="691.00" stroke="#73879A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="554.36" y="680.00" width="84.00" height="22.00" rx="3" fill="#FAFCFE"/>
+<text x="596.36" y="696.00" font-size="14" font-weight="500" fill="#4F6173" text-anchor="middle">400.4 ms</text>
+<text x="659.50" y="790.00" font-size="16" font-weight="600" fill="#506579" text-anchor="middle">Relative time (ms) · 30000/1001 Hz</text>
+<line x1="40.00" y1="826.00" x2="1040.00" y2="826.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="40.00" y="845.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">Score labels are the current modeled score before the next command. Each row has its own zero time.</text>
+<text x="40.00" y="865.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">The midpoint maximizes the margin to the first and last eligible ticks; physical acceptance depends on input sampling.</text>
+</g></svg>

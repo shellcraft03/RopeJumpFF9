@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="661" viewBox="0 0 1080 661" role="img" aria-labelledby="title desc">
+<title id="title">Septomor latency parameter</title><desc id="desc">The nominal feasible range is 830.900 to 836.533 ms. Historical reports include successful settings at 630, 835 and 838 ms; 822, 840 and 842 ms were explored or reported for partial results. Not measured network latency.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="661.00" rx="0" fill="#FFFFFF"/>
+<rect x="1.00" y="1.00" width="1078.00" height="659.00" rx="16" fill="#FAFCFE" stroke="#DCE5EC" stroke-width="1"/>
+<text x="40.00" y="49.00" font-size="32" font-weight="700" fill="#172E43" text-anchor="start">Septomor: nominal alignment range</text>
+<text x="40.00" y="80.00" font-size="17" font-weight="400" fill="#506579" text-anchor="start">One initial offset, tested against all 999 predicted input windows</text>
+<rect x="40.00" y="107.00" width="1000.00" height="63.00" rx="9" fill="#DDF3EE"/>
+<text x="57.00" y="146.00" font-size="28" font-weight="700" fill="#087F73" text-anchor="start">830.900–836.533 ms</text>
+<text x="1021.00" y="143.00" font-size="17" font-weight="600" fill="#087F73" text-anchor="end">Ideal fixed offset under our model</text>
+<text x="40.00" y="203.00" font-size="18" font-weight="650" fill="#172E43" text-anchor="start">All reported settings</text>
+<line x1="95.00" y1="256.00" x2="1005.00" y2="256.00" stroke="#DCE5EC" stroke-width="9" stroke-linecap="round"/>
+<line x1="932.58" y1="256.00" x2="953.94" y2="256.00" stroke="#087F73" stroke-width="9" stroke-linecap="round"/>
+<line x1="95.00" y1="265.00" x2="95.00" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="95.00" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">610</text>
+<line x1="246.67" y1="265.00" x2="246.67" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="246.67" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">650</text>
+<line x1="436.25" y1="265.00" x2="436.25" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="436.25" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">700</text>
+<line x1="625.83" y1="265.00" x2="625.83" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="625.83" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">750</text>
+<line x1="815.42" y1="265.00" x2="815.42" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="815.42" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">800</text>
+<line x1="1005.00" y1="265.00" x2="1005.00" y2="271.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="1005.00" y="292.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">850</text>
+<circle cx="170.83" cy="256.00" r="6" fill="#FFFFFF" stroke="#087F73" stroke-width="2.5"/>
+<line x1="170.83" y1="249.00" x2="170.83" y2="233.00" stroke="#087F73" stroke-width="1.3" stroke-linecap="round"/>
+<text x="170.83" y="226.00" font-size="15" font-weight="600" fill="#087F73" text-anchor="middle">630 · reported success</text>
+<circle cx="474.17" cy="256.00" r="6" fill="#FFFFFF" stroke="#73879A" stroke-width="2.5"/>
+<line x1="474.17" y1="249.00" x2="474.17" y2="233.00" stroke="#73879A" stroke-width="1.3" stroke-linecap="round"/>
+<text x="474.17" y="226.00" font-size="15" font-weight="600" fill="#73879A" text-anchor="middle">710 · default</text>
+<rect x="886.25" y="244.00" width="104.79" height="24.00" rx="4" fill="none" stroke="#2864A6" stroke-width="1.5"/>
+<text x="938.65" y="239.00" font-size="14" font-weight="650" fill="#2864A6" text-anchor="middle">Zoom below</text>
+<text x="40.00" y="334.00" font-size="18" font-weight="650" fill="#172E43" text-anchor="start">Zoom: 820–845 ms</text>
+<rect x="95.00" y="422.00" width="910.00" height="20.00" rx="6" fill="#E9EFF3"/>
+<rect x="491.76" y="422.00" width="205.05" height="20.00" rx="4" fill="#087F73"/>
+<line x1="95.00" y1="445.00" x2="95.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="95.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">820</text>
+<line x1="277.00" y1="445.00" x2="277.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="277.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">825</text>
+<line x1="459.00" y1="445.00" x2="459.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="459.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">830</text>
+<line x1="641.00" y1="445.00" x2="641.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="641.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">835</text>
+<line x1="823.00" y1="445.00" x2="823.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="823.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">840</text>
+<line x1="1005.00" y1="445.00" x2="1005.00" y2="452.00" stroke="#73879A" stroke-width="1" stroke-linecap="round"/>
+<text x="1005.00" y="474.00" font-size="14" font-weight="400" fill="#506579" text-anchor="middle">845</text>
+<line x1="167.80" y1="424.00" x2="167.80" y2="401.00" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="167.80" cy="432.00" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+<text x="167.80" y="393.00" font-size="17" font-weight="700" fill="#B45309" text-anchor="middle">822</text>
+<line x1="641.00" y1="424.00" x2="641.00" y2="377.00" stroke="#087F73" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="641.00" cy="432.00" r="6" fill="#FFFFFF" stroke="#087F73" stroke-width="2.5"/>
+<text x="641.00" y="369.00" font-size="17" font-weight="700" fill="#087F73" text-anchor="middle">835</text>
+<line x1="750.20" y1="424.00" x2="750.20" y2="401.00" stroke="#087F73" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="750.20" cy="432.00" r="6" fill="#FFFFFF" stroke="#087F73" stroke-width="2.5"/>
+<text x="750.20" y="393.00" font-size="17" font-weight="700" fill="#087F73" text-anchor="middle">838</text>
+<line x1="823.00" y1="424.00" x2="823.00" y2="377.00" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="823.00" cy="432.00" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+<text x="823.00" y="369.00" font-size="17" font-weight="700" fill="#B45309" text-anchor="middle">840</text>
+<line x1="895.80" y1="424.00" x2="895.80" y2="401.00" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="895.80" cy="432.00" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+<text x="895.80" y="393.00" font-size="17" font-weight="700" fill="#B45309" text-anchor="middle">842</text>
+<text x="550.00" y="490.00" font-size="16" font-weight="600" fill="#506579" text-anchor="middle">latency setting (ms)</text>
+<circle cx="54.00" cy="535.00" r="6" fill="#FFFFFF" stroke="#087F73" stroke-width="2.5"/>
+<text x="68.00" y="540.00" font-size="15" font-weight="500" fill="#172E43" text-anchor="start">Reported trophy / success</text>
+<circle cx="393.00" cy="535.00" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+<text x="407.00" y="540.00" font-size="15" font-weight="500" fill="#172E43" text-anchor="start">Other reported settings</text>
+<circle cx="726.00" cy="535.00" r="6" fill="#FFFFFF" stroke="#73879A" stroke-width="2.5"/>
+<text x="740.00" y="540.00" font-size="15" font-weight="500" fill="#172E43" text-anchor="start">Default setting</text>
+<text x="40.00" y="569.00" font-size="18" font-weight="650" fill="#172E43" text-anchor="start">835 is inside the calculated range; 838 is only 1.467 ms above it.</text>
+<line x1="40.00" y1="587.00" x2="1040.00" y2="587.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="40.00" y="606.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">Sources: Jump.ahk; PlayStationTrophies (2017–2020); Fuzzfinger (2026). Historical script versions may differ.</text>
+<text x="40.00" y="626.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">This parameter is a programmed delay, not network latency. Nominal windows omit actual input delivery and sampling.</text>
+</g></svg>

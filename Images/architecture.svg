@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+<title id="title">Input pipeline architecture</title><desc id="desc">Python on Windows generates deadlines. ADB sends stationary touch commands over USB to Android, which injects the 133 ms touch. Official PS Remote Play sends the control state over the network to the PS5. Video is displayed only for manual supervision.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="540.00" rx="0" fill="#FFFFFF"/>
+<rect x="1.00" y="1.00" width="1078.00" height="538.00" rx="16" fill="#FAFCFE" stroke="#DCE5EC" stroke-width="1"/>
+<text x="40.00" y="49.00" font-size="32" font-weight="700" fill="#172E43" text-anchor="start">Input pipeline</text>
+<text x="40.00" y="80.00" font-size="17" font-weight="400" fill="#506579" text-anchor="start">Deterministic scheduling on the PC; official Remote Play handles console input</text>
+<rect x="40.00" y="112.00" width="372.00" height="38.00" rx="7" fill="#EDF2F6"/>
+<text x="226.00" y="137.00" font-size="15" font-weight="650" fill="#506579" text-anchor="middle">WINDOWS PC</text>
+<rect x="440.00" y="112.00" width="372.00" height="38.00" rx="7" fill="#EDF2F6"/>
+<text x="626.00" y="137.00" font-size="15" font-weight="650" fill="#506579" text-anchor="middle">ANDROID DEVICE</text>
+<rect x="840.00" y="112.00" width="200.00" height="38.00" rx="7" fill="#EDF2F6"/>
+<text x="940.00" y="137.00" font-size="15" font-weight="650" fill="#506579" text-anchor="middle">CONSOLE</text>
+<rect x="40.00" y="198.00" width="172.00" height="142.00" rx="10" fill="#FFFFFF" stroke="#DCE5EC" stroke-width="1"/>
+<rect x="54.00" y="210.00" width="52.00" height="5.00" rx="2" fill="#087F73"/>
+<text x="54.00" y="250.00" font-size="20" font-weight="700" fill="#172E43" text-anchor="start">Python</text>
+<text x="54.00" y="281.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Absolute deadlines</text>
+<text x="54.00" y="306.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">30000/1001 Hz</text>
+<rect x="240.00" y="198.00" width="172.00" height="142.00" rx="10" fill="#FFFFFF" stroke="#DCE5EC" stroke-width="1"/>
+<rect x="254.00" y="210.00" width="52.00" height="5.00" rx="2" fill="#2864A6"/>
+<text x="254.00" y="250.00" font-size="20" font-weight="700" fill="#172E43" text-anchor="start">ADB</text>
+<text x="254.00" y="281.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Shell command</text>
+<text x="254.00" y="306.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Android input</text>
+<rect x="440.00" y="198.00" width="172.00" height="142.00" rx="10" fill="#FFFFFF" stroke="#DCE5EC" stroke-width="1"/>
+<rect x="454.00" y="210.00" width="52.00" height="5.00" rx="2" fill="#087F73"/>
+<text x="454.00" y="250.00" font-size="20" font-weight="700" fill="#172E43" text-anchor="start">Android</text>
+<text x="454.00" y="281.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Stationary touch</text>
+<text x="454.00" y="306.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">133 ms</text>
+<rect x="640.00" y="198.00" width="172.00" height="142.00" rx="10" fill="#FFFFFF" stroke="#DCE5EC" stroke-width="1"/>
+<rect x="654.00" y="210.00" width="52.00" height="5.00" rx="2" fill="#2864A6"/>
+<text x="654.00" y="250.00" font-size="20" font-weight="700" fill="#172E43" text-anchor="start">PS Remote Play</text>
+<text x="654.00" y="281.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Official Android app</text>
+<text x="654.00" y="306.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Virtual Cross (X)</text>
+<rect x="840.00" y="198.00" width="200.00" height="142.00" rx="10" fill="#FFFFFF" stroke="#DCE5EC" stroke-width="1"/>
+<rect x="854.00" y="210.00" width="52.00" height="5.00" rx="2" fill="#087F73"/>
+<text x="854.00" y="250.00" font-size="20" font-weight="700" fill="#172E43" text-anchor="start">PS5</text>
+<text x="854.00" y="281.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Game input</text>
+<text x="854.00" y="306.00" font-size="15" font-weight="400" fill="#506579" text-anchor="start">Jump authorization</text>
+<line x1="215.00" y1="270.00" x2="229.00" y2="270.00" stroke="#73879A" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 228 265 L 237 270 L 228 275" fill="none" stroke="#73879A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="415.00" y1="270.00" x2="429.00" y2="270.00" stroke="#2864A6" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 428 265 L 437 270 L 428 275" fill="none" stroke="#2864A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="615.00" y1="270.00" x2="629.00" y2="270.00" stroke="#73879A" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 628 265 L 637 270 L 628 275" fill="none" stroke="#73879A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="815.00" y1="270.00" x2="829.00" y2="270.00" stroke="#2864A6" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 828 265 L 837 270 L 828 275" fill="none" stroke="#2864A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426.00" y="181.00" font-size="14" font-weight="700" fill="#2864A6" text-anchor="middle">USB</text>
+<text x="826.00" y="181.00" font-size="14" font-weight="700" fill="#2864A6" text-anchor="middle">Network</text>
+<path d="M 940 340 L 940 385 L 738 385 L 738 340" fill="none" stroke="#73879A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M 732 349 L 738 340 L 744 349" fill="none" stroke="#73879A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="839.00" y="409.00" font-size="14" font-weight="500" fill="#506579" text-anchor="middle">Video stream · manual viewing</text>
+<rect x="40.00" y="370.00" width="550.00" height="68.00" rx="10" fill="#DDF3EE"/>
+<text x="55.00" y="396.00" font-size="20" font-weight="700" fill="#087F73" text-anchor="start">No visual feedback loop in the scheduler</text>
+<text x="55.00" y="421.00" font-size="15" font-weight="400" fill="#087F73" text-anchor="start">Start at score 0; stop and reset manually after failure.</text>
+<line x1="40.00" y1="466.00" x2="1040.00" y2="466.00" stroke="#DCE5EC" stroke-width="1" stroke-linecap="round"/>
+<text x="40.00" y="485.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">ADB uses the USB data connection; the Remote Play session uses the device-to-console network.</text>
+<text x="40.00" y="505.00" font-size="14" font-weight="400" fill="#506579" text-anchor="start">A successful ADB return confirms only local command completion, not acceptance by the game.</text>
+</g></svg>

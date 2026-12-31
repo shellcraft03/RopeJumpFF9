@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="clock-title clock-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080pt" height="576pt" viewBox="0 0 1080 576" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<title id="clock-title">Clock frequency comparison</title>
+<desc id="clock-desc">Comparison of 30 Hz, 30000/1001 Hz and the reported fit of 29.969964 Hz from 237 selected PS5 video events. The frequency axis starts at 29.965 Hz. No RMS values or measurement uncertainty are inferred.</desc>
+ <title>Clock frequency comparison</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Clock frequency comparison</dc:title>
+    <dc:description>Nominal Steam frequency: 30 Hz. Model: 30000/1001 Hz. Reported fit from 237 selected PS5 video events: 29.969964 Hz. No RMS residuals are provided.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 576 
+L 1080 576 
+L 1080 0 
+L 0 0 
+z
+" style="fill: #fafcfe"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 486 408.96 
+L 1015.2 408.96 
+L 1015.2 144 
+L 486 144 
+z
+" style="fill: #fafcfe"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 486 402.977032 
+L 1015.2 402.977032 
+L 1015.2 320.924903 
+L 486 320.924903 
+z
+" clip-path="url(#p574ff23548)" style="fill: #eaf2fb; stroke: #eaf2fb; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 486 191.009032 
+L 1015.2 191.009032 
+" clip-path="url(#p574ff23548)" style="fill: none; stroke: #dce5ec; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 486 276.48 
+L 1015.2 276.48 
+" clip-path="url(#p574ff23548)" style="fill: none; stroke: #dce5ec; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 486 361.950968 
+L 1015.2 361.950968 
+" clip-path="url(#p574ff23548)" style="fill: none; stroke: #dce5ec; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="maf85692a2e" d="M 0 0 
+L 0 4 
+" style="stroke: #506579; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#maf85692a2e" x="552.15" y="408.96" style="fill: #506579; stroke: #506579; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #506579" x="552.15" y="425.578125" transform="rotate(-0 552.15 425.578125)">29.970</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#maf85692a2e" x="684.45" y="408.96" style="fill: #506579; stroke: #506579; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #506579" x="684.45" y="425.578125" transform="rotate(-0 684.45 425.578125)">29.980</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#maf85692a2e" x="816.75" y="408.96" style="fill: #506579; stroke: #506579; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #506579" x="816.75" y="425.578125" transform="rotate(-0 816.75 425.578125)">29.990</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#maf85692a2e" x="949.05" y="408.96" style="fill: #506579; stroke: #506579; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #506579" x="949.05" y="425.578125" transform="rotate(-0 949.05 425.578125)">30.000</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #506579" x="750.6" y="450.432031" transform="rotate(-0 750.6 450.432031)">Frequency (Hz) - axis starts at 29.965 Hz</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_4">
+    <path d="M 486 408.96 
+L 1015.2 408.96 
+" style="fill: none; stroke: #dce5ec; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="me364e03e9c" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #b45309"/>
+    </defs>
+    <g clip-path="url(#p574ff23548)">
+     <use xlink:href="#me364e03e9c" x="949.05" y="191.009032" style="fill: #b45309; stroke: #b45309"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m9c7943a691" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #087f73"/>
+    </defs>
+    <g clip-path="url(#p574ff23548)">
+     <use xlink:href="#m9c7943a691" x="552.546503" y="276.48" style="fill: #087f73; stroke: #087f73"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="mf9b39c7724" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #2864a6"/>
+    </defs>
+    <g clip-path="url(#p574ff23548)">
+     <use xlink:href="#mf9b39c7724" x="551.67372" y="361.950968" style="fill: #2864a6; stroke: #2864a6"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172e43" x="43.2" y="46.08" transform="rotate(-0 43.2 46.08)">Clock frequency comparison</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="77.76" transform="rotate(-0 43.2 77.76)">Reported fit: 237 selected balloon-appearance events from PS5 video</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b45309" x="43.2" y="184.097032" transform="rotate(-0 43.2 184.097032)">30 Hz</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="209.441032" transform="rotate(-0 43.2 209.441032)">Nominal Steam setting</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #087f73" x="43.2" y="269.568" transform="rotate(-0 43.2 269.568)">30000/1001 Hz</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="294.912" transform="rotate(-0 43.2 294.912)">Model: approximately 29.970029970 Hz</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2864a6" x="43.2" y="355.038968" transform="rotate(-0 43.2 355.038968)">29.969964 Hz</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="380.382968" transform="rotate(-0 43.2 380.382968)">Reported experimental fit - 237 events</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2864a6" x="43.2" y="492.48" transform="rotate(-0 43.2 492.48)">The reported fit is approximately 0.000065970 Hz below 30000/1001 Hz.</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="524.16" transform="rotate(-0 43.2 524.16)">Video timestamps are not a direct measurement of the console clock.</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506579" x="43.2" y="547.2" transform="rotate(-0 43.2 547.2)">Frequencies only: no RMS residuals or uncertainty estimates are inferred for these 237 events.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p574ff23548">
+   <rect x="486" y="144" width="529.2" height="264.96"/>
+  </clipPath>
+ </defs>
+</svg>
