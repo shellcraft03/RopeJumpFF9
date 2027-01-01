@@ -165,6 +165,8 @@ Replace both coordinate pairs with your own values. This is a stationary touch h
 6. Watch the game. If Vivi trips, a dialogue opens, or you reach the desired score, request a stop using **F9**, **Q**, **Esc** (focused Windows terminal), or **Ctrl+C**. F9/Q/Esc are polled between ADB sends; a send already in progress may finish before the stop is processed. Wait for the `END` message before resetting the minigame. The script does not automatically detect the trophy or the end of a round.
 7. Reset the minigame manually using the phone. Return to the zero-counter starting position and press Enter in the script's prompt to try again, or Q to exit.
 
+The ADB server stays active between attempts. When you exit the program (Q or Ctrl+C at the prompt), the script runs `adb kill-server` and displays a warning if it fails. On the next launch, the initial `adb devices` command starts the server automatically.
+
 A normal 1,000-jump sequence takes about **6 minutes and 55 seconds** from the first command, called **X0**.
 
 ### Command-line options

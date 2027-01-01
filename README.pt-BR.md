@@ -165,6 +165,8 @@ Substitua os dois pares de coordenadas pelos seus valores. Esse comando mantém 
 6. Observe o jogo. Se Vivi tropeçar, surgir um diálogo ou você alcançar a pontuação desejada, solicite a parada com **F9**, **Q**, **Esc** (com o terminal do Windows em foco) ou **Ctrl+C**. F9/Q/Esc são consultadas entre envios ADB; um envio já iniciado pode terminar antes de a parada ser processada. Aguarde a mensagem `END` antes de reiniciar o minijogo. O script não detecta automaticamente o troféu nem o fim de uma rodada.
 7. Reinicie o minijogo manualmente pelo celular. Volte à posição inicial com o contador em zero e pressione Enter na solicitação do script para tentar novamente, ou Q para sair.
 
+O servidor ADB permanece ativo entre tentativas. Ao sair do programa (Q ou Ctrl+C no menu), o script executa `adb kill-server` e exibe um aviso se o encerramento falhar. Na próxima execução, o comando inicial `adb devices` inicia o servidor automaticamente.
+
 Uma sequência normal de 1.000 saltos leva cerca de **6 minutos e 55 segundos** a partir do primeiro comando, chamado **X0**.
 
 ### Opções de linha de comando

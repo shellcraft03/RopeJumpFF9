@@ -13,6 +13,7 @@ import math
 import os
 import shutil
 import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from fractions import Fraction
@@ -105,10 +106,7 @@ def wait_until_ns(target, allow_stop=True):
             time.sleep(min(0.01, (remain - 2_000_000)/1e9))
 
 
-def adb_base(args):
-    exe = shutil.which(args.adb)
-    if not exe:
-        raise RuntimeError("adb not found. Install Android SDK Platform Tools and reopen your terminal.")
+def adb_base(args, exe):
     proc = subprocess.run([exe, "devices"], capture_output=True, text=True,
                           timeout=10, check=True)
     devices = []
@@ -128,6 +126,21 @@ def adb_base(args):
     # Check the authorized shell/transport BEFORE preparing the game.
     subprocess.run(base + ["shell", "true"], capture_output=True, timeout=10, check=True)
     return base
+
+
+def stop_adb_server(exe):
+    """Stop the shared ADB server on program exit, not between attempts."""
+    try:
+        subprocess.run([exe, "kill-server"], stdin=subprocess.DEVNULL,
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=5, check=True,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+        detail = str(exc) or "interrupted"
+        print(f"ADB WARNING: Could not stop the server: {detail}. "
+              "Run 'adb kill-server' manually if needed.", file=sys.stderr)
+    else:
+        print("ADB server stopped.")
 
 
 def send_touch(base, x, y):
@@ -208,29 +221,36 @@ def parse_args():
 
 def main():
     args = parse_args()
+    exe = shutil.which(args.adb)
+    if not exe:
+        raise SystemExit("ADB ERROR: adb not found. Install Android SDK Platform Tools and reopen your terminal.")
+
     try:
-        base = adb_base(args)
-    except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
-        raise SystemExit(f"ADB ERROR: {exc}") from exc
-
-    print(f"FFIX Android | {float(LOGIC_HZ):.9f} Hz ({LOGIC_HZ}) | touch duration {HOLD_MS} ms | ({args.x}, {args.y})")
-    print("No fixed jump limit. Stop manually if Vivi trips or a game dialog appears.")
-
-    while True:
         try:
-            answer = input("Set the score to 0 with the exclamation bubble and virtual controls visible. Enter starts; Q quits: ").strip().lower()
-        except (EOFError, KeyboardInterrupt):
-            break
-        if answer == "q":
-            break
-        if answer:
-            continue
-        reason, returned, detail = run_attempt(base, args)
-        print(f"\nEND | {reason} | {returned} ADB commands returned")
-        if detail:
-            print(detail)
-        print("The number of commands is not the confirmed in-game score.")
-        print("Reset the minigame manually on your phone.")
+            base = adb_base(args, exe)
+        except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+            raise SystemExit(f"ADB ERROR: {exc}") from exc
+
+        print(f"FFIX Android | {float(LOGIC_HZ):.9f} Hz ({LOGIC_HZ}) | touch duration {HOLD_MS} ms | ({args.x}, {args.y})")
+        print("No fixed jump limit. Stop manually if Vivi trips or a game dialog appears.")
+
+        while True:
+            try:
+                answer = input("Set the score to 0 with the exclamation bubble and virtual controls visible. Enter starts; Q quits: ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if answer == "q":
+                break
+            if answer:
+                continue
+            reason, returned, detail = run_attempt(base, args)
+            print(f"\nEND | {reason} | {returned} ADB commands returned")
+            if detail:
+                print(detail)
+            print("The number of commands is not the confirmed in-game score.")
+            print("Reset the minigame manually on your phone.")
+    finally:
+        stop_adb_server(exe)
 
 
 if __name__ == "__main__":
