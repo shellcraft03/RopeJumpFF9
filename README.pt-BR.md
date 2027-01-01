@@ -13,6 +13,7 @@ O projeto não modifica o jogo, não lê a memória do PS5, não instala modific
 - [Por que usar o Remote Play no Android?](#por-que-usar-o-remote-play-no-android)
 - [Extração de dados e scripts de origem](#extração-de-dados-e-scripts-de-origem)
 - [O modelo determinístico](#o-modelo-determinístico)
+  - [Agendamento absoluto e referência CSV](#agendamento-absoluto)
 - [Comparação com Septomor e QueueTip](#comparação-com-septomor-e-queuetip)
 - [Adaptação do algoritmo para outro método de entrada](#adaptação-do-algoritmo-para-outro-método-de-entrada)
 - [Limitações e solução de problemas](#limitações-e-solução-de-problemas)
@@ -359,26 +360,41 @@ Defina o tick zero em X0. O modelo normaliza a fase inicial da corda para 128, c
 Para uma janela que inclui o primeiro e o último tick válidos:
 
 ```text
-center_tick = (first_eligible_tick + last_eligible_tick) / 2
-deadline_ns = origin_ns + round(center_tick * 1,000,000,000 * 1001 / 30000)
+center_tick = (first_tick + last_tick) / 2
+target_ns = round(center_tick * 1,000,000,000 * 1001 / 30000)
+local_deadline_ns = origin_ns + target_ns
 ```
 
-O cálculo usa `Fraction` do Python até a conversão final para nanossegundos inteiros. A origem local é medida imediatamente antes de iniciar o primeiro comando ADB, e não quando o PS5 efetivamente o reconhece.
+O cálculo usa `Fraction` do Python até a conversão final para nanossegundos inteiros, na frequência racional exata de **30000/1001 Hz**. Aqui, `origin_ns` é a leitura do relógio local imediatamente antes de iniciar o primeiro comando ADB, e não quando o PS5 efetivamente o reconhece. Ela não é armazenada no CSV: `target_ns` é o tempo absoluto determinístico desde X0, não um intervalo a somar após o comando anterior. Mudar o horário de início não altera esse valor de referência.
 
-Como exemplo, estas são algumas janelas selecionadas do modelo. A coluna de pontuação indica a pontuação atual prevista antes do envio do próximo comando; X0 é o comando que inicia o jogo e não tem uma janela de execução anterior.
+O arquivo **[reference_windows.csv](reference_windows.csv)** contém **3.000 janelas de autorização consecutivas**, geradas pelo algoritmo determinístico do projeto, com valores de `score` de 1 a 3000. Ele serve como referência matemática para validar implementações em outras linguagens, como **C, C++, Rust e JavaScript**, independentemente do método de envio dos comandos.
 
-| Pontuação prevista | Primeiro tick | Último tick | Tick central | Tempo desde X0 |
-| ---: | ---: | ---: | ---: | ---: |
-| 1 | 23 | 32 | 27,5 | 917,583 ms |
-| 2 | 43 | 52 | 47,5 | 1.584,917 ms |
-| 19 | 383 | 392 | 387,5 | 12.929,583 ms |
-| 20 | 402 | 409 | 405,5 | 13.530,183 ms |
-| 50 | 881 | 887 | 884 | 29.496,133 ms |
-| 100 | 1580 | 1586 | 1583 | 52.819,433 ms |
-| 200 | 2880 | 2884 | 2882 | 96.162,733 ms |
-| 201 | 2890 | 2896 | 2893 | 96.529,767 ms |
-| 300 | 4029 | 4034 | 4031,5 | 134.517,717 ms |
-| 999 | 12417 | 12422 | 12419,5 | 414.397,317 ms |
+X0 inicia o jogo e não tem uma linha no CSV. A coluna `score` é o placar previsto antes do próximo comando; a última linha, `score = 3000`, descreve o comando para autorizar o salto 3001.
+
+| Coluna | Significado |
+| --- | --- |
+| `score` | Placar previsto do jogo **antes da emissão do próximo comando**. Por exemplo, `score = 1` descreve a janela para autorizar o salto 2. |
+| `first_tick` | Primeiro tick lógico permitido da janela de autorização, inclusive, contado a partir de X0. |
+| `last_tick` | Último tick lógico permitido da janela de autorização, inclusive, contado a partir de X0. |
+| `center_tick` | Ponto médio exato `(first_tick + last_tick) / 2`, que pode ser um tick inteiro ou meio tick. Esse é o alvo do agendamento. |
+| `target_ns` | Instante-alvo absoluto **em nanossegundos desde X0**, calculado a partir de `center_tick` na frequência racional exata de **30000/1001 Hz**, com um único arredondamento final para inteiro. |
+
+A tabela abaixo reúne os exemplos de agendamento e a referência CSV. Suas cinco primeiras colunas reproduzem exatamente os valores do arquivo, mantendo o ponto decimal e os números sem separador de milhar. A coluna adicional **Tempo desde X0 (ms)** converte `target_ns` para milissegundos, arredondados a três casas decimais para facilitar a leitura; ela não é um campo do CSV. Os exemplos abrangem as primeiras janelas, as transições de velocidade, a seção alternada e a faixa posterior de velocidade constante.
+
+| `score` | `first_tick` | `last_tick` | `center_tick` | `target_ns` | Tempo desde X0 (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 23 | 32 | 27.5 | 917583333 | 917,583 |
+| 2 | 43 | 52 | 47.5 | 1584916667 | 1.584,917 |
+| 19 | 383 | 392 | 387.5 | 12929583333 | 12.929,583 |
+| 20 | 402 | 409 | 405.5 | 13530183333 | 13.530,183 |
+| 50 | 881 | 887 | 884 | 29496133333 | 29.496,133 |
+| 100 | 1580 | 1586 | 1583 | 52819433333 | 52.819,433 |
+| 200 | 2880 | 2884 | 2882 | 96162733333 | 96.162,733 |
+| 201 | 2890 | 2896 | 2893 | 96529766667 | 96.529,767 |
+| 300 | 4029 | 4034 | 4031.5 | 134517716667 | 134.517,717 |
+| 301 | 4041 | 4046 | 4043.5 | 134918116667 | 134.918,117 |
+| 999 | 12417 | 12422 | 12419.5 | 414397316667 | 414.397,317 |
+| 3000 | 36429 | 36434 | 36431.5 | 1215597716667 | 1.215.597,717 |
 
 O modelo prevê que o salto 1.000 seja contabilizado no tick 12.425, aproximadamente 414,581 segundos após X0.
 
@@ -387,6 +403,21 @@ A decisão central é calcular o instante de cada comando a partir da mesma orig
 O cálculo não acumula erros de arredondamento: o erro matemático é de no máximo meio nanossegundo por instante absoluto. Isso não significa que a execução tenha essa precisão. O agendamento real, a criação do processo ADB, a injeção de entrada no Android e a entrega pela rede **não** têm precisão de nanossegundos.
 
 A lógica do jogo não depende de uma correção visual a cada salto, e o programa continua gerando janelas futuras depois de 1.000. A velocidade final permanece constante no modelo.
+
+#### Golden Master Testing
+
+Na metodologia **[Golden Master Testing](https://www.codurance.com/publications/2012/11/11/testing-legacy-code-with-golden-master)**, o CSV é a saída de referência com a qual se comparam os resultados de uma nova implementação. Desde que o modelo e suas condições iniciais sejam preservados, **os valores de referência serão numericamente idênticos em todas as execuções**. Uma reprodução exata coincide nos cinco campos das 3.000 linhas; uma implementação com menor resolução temporal pode usar a tolerância prática abaixo.
+
+Para validar uma implementação em outra linguagem, inicialize-a com o mesmo estado de `command_windows()` e gere as 3.000 janelas sem enviar comandos. Compare-as linha a linha com estes critérios:
+
+- **Estrutura das janelas:** as pontuações, `first_tick`, `last_tick` e `center_tick` devem coincidir. Uma diferença apenas de formatação decimal, como `884` em vez de `884.0`, não altera o valor numérico.
+- **Instante-alvo calculado:** para compatibilidade prática, aceite uma diferença absoluta de **no máximo 2 ms (2.000.000 ns) em `target_ns` para cada comando**. Esse limite vale por linha, não para a média da sequência. Para reprodução matemática exata, a diferença continua sendo zero.
+
+Mantenha a frequência racional de **30000/1001 Hz** e calcule cada alvo a partir de X0, arredondando apenas o tempo final para a precisão necessária à nova implementação. A aritmética exata com inteiros/racionais e o arredondamento de `ns()` reproduzem a referência; unidades de tempo menos precisas podem introduzir pequenas diferenças. O agendamento absoluto evita propagar o erro de temporização de um comando para o seguinte, mas não elimina o desvio causado por uma frequência incorreta ou pela soma de intervalos arredondados.
+
+Nessas 3.000 janelas, a menor distância do centro até um dos extremos permitidos é de **66,733… ms**; a distância correspondente entre os extremos é de **133,466… ms**. Uma diferença de 2 ms no alvo calculado consome apenas uma pequena parte dessa margem. Essa tolerância se aplica à representação do tempo na nova implementação, não altera o modelo publicado nem constitui uma margem medida para a entrega dos comandos.
+
+**Esse CSV valida a reprodução do modelo matemático**, de forma exata ou dentro da tolerância declarada para os instantes-alvo. Ele não valida a precisão temporal da execução física, a confiabilidade da transmissão dos comandos ao console nem o recebimento efetivo de uma entrada pelo jogo. Passar nessa comparação não constitui um registro experimental de 3.000 saltos bem-sucedidos.
 
 ## Comparação com Septomor e QueueTip
 
@@ -539,6 +570,8 @@ No arquivo Python, o modelo e o agendamento estão separados do envio dos comand
 | `adb_base()` e `send_touch()` | Preparar e enviar os comandos pelo Android |
 
 Para usar outro método de entrada, substitua as funções específicas do Android e mantenha um agendador equivalente, com uma medição adequada da origem em `run_attempt()`.
+
+Antes de testar o envio dos comandos, valide a implementação com as 3.000 janelas documentadas em [agendamento absoluto e referência CSV](#agendamento-absoluto), usando Golden Master Testing.
 
 O modelo representa tanto as regras de cada salto quanto a diferença sistemática entre o relógio nominal de 30 Hz e a frequência efetiva observada nos testes. Ele usa **exatamente 30000/1001 Hz**, aproximadamente **29,97002997 Hz**, para converter os ticks em tempo. Essa diferença não é uma oscilação aleatória que o script tenta adivinhar: é uma cadência fracionária incorporada ao cálculo. A implementação interna do relógio no PS5 não foi medida diretamente, mas essa taxa de agendamento foi sustentada pelos testes.
 
