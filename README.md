@@ -205,6 +205,20 @@ In particular:
 - Use only one intentional button-down/up action per window; avoid repeated blind presses.
 - Aim at the midpoint of the valid ticks, maximizing the margin to either edge of the window.
 
+For a regular cycle with a fixed phase increment `Δ`, the number of ticks between resets is `ceil(160 / Δ)`. The diagram below illustrates the **initial speed: 8 phase units per tick while the current score is 0–19**, before the 20th jump is counted. It shows a regular cycle without a speed transition: a complete cycle takes **20 ticks**. At the model's clock rate of **30000/1001 Hz**, each tick lasts **1001/30000 second**, so this cycle lasts **667.333… ms**.
+
+<p align="center">
+  <a href="Images/rope-phase-cycle.svg">
+    <img src="Images/rope-phase-cycle.svg" alt="Initial-speed example for current score 0 to 19, excluding the transition cycle: 20 ticks with increment 8, X authorization at ticks 0 through 9, target at tick 4.5 and reset at tick 20, using the 30000/1001 Hz model clock" width="100%">
+  </a>
+  <br>
+  <em>Regular cycle at the initial speed, before the transition at 20 jumps. Green dots mark eligible ticks with phase below 80; the blue diamond marks their center, at local tick 4.5 (150.150 ms after the reset). Phase 80 closes the window, and reaching 160 resets the phase to zero. A new accepted X sets the authorization flag; the score crossing consumes it.</em>
+</p>
+
+Here, **local tick 0 is a cycle reset, not X0**, and the attempt is assumed to be ongoing and valid. Phase values are shown after each simulated update. The phase reaches 88 at local tick 11; because `command_windows()` checks the score crossing before the next phase advance, it counts that jump at the start of tick 12. The phase counter and authorization flag are distinct variables: in Alexandria/Square, they are `VAR_GlobInt16_37` and `VAR_GlobUInt8_42`, respectively.
+
+**When the 20th jump is counted, the increment changes to 10**, and subsequent regular cycles take **16 ticks (533.866… ms)**. The cycle containing that transition is not represented by the fixed-increment example above. Later speed ranges change the cycle length and eligible ticks again; the model's clock remains **30000/1001 Hz** throughout.
+
 ### Phase increments and changes in speed
 
 | Current successful score | Phase increment per tick | Regular cycle length | Cycle duration at 30000/1001 Hz |

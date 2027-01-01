@@ -206,6 +206,20 @@ Em particular:
 - Mire no ponto médio dos ticks válidos para maximizar a margem até as duas bordas da janela.
 
 
+Em um ciclo regular com incremento fixo de fase `Δ`, o número de ticks entre reinícios é `ceil(160 / Δ)`. O diagrama abaixo ilustra a **velocidade inicial: 8 unidades de fase por tick enquanto a pontuação atual está entre 0 e 19**, antes de contabilizar o 20º salto. Ele mostra um ciclo regular sem transição de velocidade: um ciclo completo leva **20 ticks**. Com o relógio de **30000/1001 Hz** do modelo, cada tick dura **1001/30000 de segundo**, portanto esse ciclo dura **667,333… ms**.
+
+<p align="center">
+  <a href="Images/rope-phase-cycle.svg">
+    <img src="Images/rope-phase-cycle.svg" alt="Exemplo da velocidade inicial com pontuação atual de 0 a 19, excluindo o ciclo de transição: 20 ticks com incremento 8, autorização de X nos ticks 0 a 9, alvo no tick 4,5 e reinício no tick 20, usando o relógio de 30000/1001 Hz do modelo" width="100%">
+  </a>
+  <br>
+  <em>Ciclo regular na velocidade inicial, antes da transição aos 20 saltos. Os pontos verdes indicam os ticks permitidos, com fase abaixo de 80; o losango azul marca o centro deles, no tick local 4,5 (150,150 ms após o reinício). A fase 80 fecha a janela, e atingir 160 faz a fase voltar a zero. Um novo X aceito ativa o indicador de autorização; o cruzamento que contabiliza o salto consome essa autorização.</em>
+</p>
+
+Aqui, **o tick local 0 é um reinício do ciclo, não X0**, e a tentativa é considerada em andamento e ainda válida. Os valores de fase são mostrados após cada atualização simulada. A fase atinge 88 no tick local 11; como `command_windows()` verifica o cruzamento de pontuação antes do próximo avanço de fase, contabiliza esse salto no início do tick 12. O contador de fase e o indicador de autorização são variáveis distintas: em Alexandria/Square, são `VAR_GlobInt16_37` e `VAR_GlobUInt8_42`, respectivamente.
+
+**Ao contabilizar o 20º salto, o incremento passa para 10**, e os ciclos regulares seguintes levam **16 ticks (533,866… ms)**. O ciclo que contém essa transição não é representado pelo exemplo de incremento fixo acima. As faixas posteriores voltam a alterar a duração do ciclo e os ticks permitidos; o relógio do modelo permanece em **30000/1001 Hz** durante todo o minijogo.
+
 ### Incrementos de fase e mudanças de velocidade
 
 | Pontuação atual de saltos bem-sucedidos | Incremento de fase por tick | Duração regular do ciclo | Duração do ciclo a 30000/1001 Hz |
