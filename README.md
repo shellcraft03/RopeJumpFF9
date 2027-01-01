@@ -4,7 +4,7 @@
 
 A Python automation tool for the **Hail to the King** trophy in FINAL FANTASY IX. It calculates when to jump in Vivi's jump-rope minigame using rules extracted from the Steam edition and sends commands through the official PS Remote Play app on Android.
 
-The project does not modify the game, read PS5 memory, install a mod on the console, or analyze video during a run.
+The project does not modify the game, read PS5/PS4 memory, install a mod on the console, or analyze video during a run.
 
 ## Contents
 
@@ -15,6 +15,8 @@ The project does not modify the game, read PS5 memory, install a mod on the cons
 - [The deterministic model](#the-deterministic-model)
   - [Absolute scheduling and CSV reference](#absolute-scheduling)
 - [Comparison with Septomor and QueueTip](#comparison-with-septomor-and-queuetip)
+  - [Historical development and experiments](#historical-development-and-experiments)
+  - [Latency reports and mathematical comparison](#latency-reports-and-mathematical-comparison)
 - [Adapting the algorithm to another input method](#adapting-the-algorithm-to-another-input-method)
 - [Limitations and troubleshooting](#limitations-and-troubleshooting)
 - [Acknowledgments and references](#acknowledgments-and-references)
@@ -23,7 +25,7 @@ The project does not modify the game, read PS5 memory, install a mod on the cons
 
 ### Requirements
 
-- A PS5 or PS4 with FINAL FANTASY IX installed and Remote Play enabled.
+- A PS5 or PS4 with FINAL FANTASY IX installed and Remote Play enabled. This project's tests were performed on PS5.
 - A Windows PC with Python 3.11 or newer.
 - An Android phone or tablet with the official [PS Remote Play app](https://www.playstation.com/en-us/support/games/playstation-remote-play-on-mobile-devices/).
 - A USB data cable between the Android device and the PC, and a stable network connection between the Android device and the console. A wired network connection for the console is recommended.
@@ -39,20 +41,41 @@ The script uses only the Python standard library; no packages need to be install
 
 ### Set up Android and ADB
 
-#### 1. Download and check ADB on Windows
+#### 1. Install ADB on Windows
 
-ADB is included in **SDK Platform-Tools**; you do not need to install Android Studio. These instructions use the full executable path, so **configuring PATH is optional**.
+ADB is included in **SDK Platform-Tools**; you do not need to install Android Studio.
+
+**Recommended: automated installation**
+
+Open PowerShell in the repository folder and run [install-adb.ps1](install-adb.ps1):
+
+```powershell
+.\install-adb.ps1
+```
+
+The installer supports **Windows PowerShell 5.1 and PowerShell 7**, without administrator privileges. If ADB already works on PATH, it exits without making changes. Otherwise, it reuses a working installation in `%LOCALAPPDATA%\Android\platform-tools` or downloads the latest package directly from Google. Before downloading, it displays a link to the [Google license terms](https://developer.android.com/studio/terms) and asks you to accept them by entering `y`.
+
+It installs the complete package, adds its directory to your user PATH while preserving other entries and avoiding duplicates, and updates the current PowerShell session. It also validates `adb version` and removes temporary files. **It does not enable USB debugging or install phone manufacturer drivers**; continue with the Android setup below. If Windows blocks script execution, use the manual alternative.
+
+<details>
+<summary>Alternative: manual installation</summary>
 
 1. Open the [official Platform-Tools download page](https://developer.android.com/tools/releases/platform-tools), select **Download SDK Platform-Tools for Windows**, and follow the download instructions.
-2. Right-click the downloaded ZIP file and select **Extract All**. Move the entire extracted `platform-tools` folder into `C:\Android`, creating that directory if necessary. Keep the files together rather than moving only `adb.exe`.
-3. In File Explorer, confirm that `adb.exe` is at `C:\Android\platform-tools\adb.exe`. If you choose a different directory, replace this path in every command below.
-4. Open PowerShell and run:
+2. Right-click the downloaded ZIP file and select **Extract All**. In File Explorer, enter `%LOCALAPPDATA%` in the address bar, create an `Android` folder if needed, and move the entire extracted `platform-tools` folder into it. Confirm that `adb.exe` is at `%LOCALAPPDATA%\Android\platform-tools\adb.exe`. Keep all the files together.
+3. In the Windows Start menu, search for **Edit environment variables for your account**. Under your user variables, select **Path → Edit → New** and add `%LOCALAPPDATA%\Android\platform-tools` if it is not already listed. Add the directory, not `adb.exe`, and keep the existing entries. If you chose another installation directory, add that directory instead.
+4. Confirm the dialogs, then close and reopen PowerShell.
 
-   ```powershell
-   & "C:\Android\platform-tools\adb.exe" version
-   ```
+PATH is the list of directories Windows searches when you enter a command. This configuration lets you use `adb` directly in the commands below.
 
-The output should include `Android Debug Bridge version` and version information. This confirms that ADB runs on the PC; the phone does not need to be connected yet. In PowerShell, the `&` before a quoted executable path runs that program.
+</details>
+
+After either method, check:
+
+```powershell
+adb version
+```
+
+The output should include `Android Debug Bridge version` and version information. This confirms that ADB runs on the PC; the phone does not need to be connected yet.
 
 #### 2. Enable USB debugging on Android
 
@@ -68,7 +91,7 @@ Menu names and locations vary by manufacturer. See the [official Developer optio
 2. In PowerShell, run:
 
    ```powershell
-   & "C:\Android\platform-tools\adb.exe" devices
+   adb devices
    ```
 
 3. On the phone, accept the **Allow USB debugging?** prompt for your PC. On your own trusted computer, you can also select **Always allow from this computer**. Then run the same command again. The [ADB documentation](https://developer.android.com/tools/adb) explains this authorization and the device states.
@@ -85,7 +108,7 @@ Menu names and locations vary by manufacturer. See the [official Developer optio
 
 | What you see | What to check |
 | --- | --- |
-| PowerShell cannot find `adb.exe` | Check the extraction directory and the full path. Use the `&` and quotes shown above. |
+| PowerShell cannot find `adb` | Run `install-adb.ps1` or check that the directory containing `adb.exe` is in your user PATH. After changing PATH manually, reopen PowerShell. |
 | Only `List of devices attached`, with no device below it | Unlock the phone, confirm USB debugging is enabled, and try another data cable or USB port. If necessary, install the [manufacturer's USB driver](https://developer.android.com/studio/run/oem-usb). |
 | `unauthorized` | Accept the debugging prompt on the phone. If it does not appear, reconnect the USB cable with the screen unlocked. |
 | `offline` | Reconnect the phone and restart the ADB server using the commands below. |
@@ -94,31 +117,12 @@ Menu names and locations vary by manufacturer. See the [official Developer optio
 If the connection remains `offline` or ADB stops responding, stop any running jump-rope attempt and restart the server:
 
 ```powershell
-& "C:\Android\platform-tools\adb.exe" kill-server
-& "C:\Android\platform-tools\adb.exe" start-server
-& "C:\Android\platform-tools\adb.exe" devices
+adb kill-server
+adb start-server
+adb devices
 ```
 
 Wait until the phone appears as **`device`** before testing the jump-rope script.
-
-<details>
-<summary>Optional: add ADB to PATH</summary>
-
-PATH is the list of directories Windows searches when you enter a command. Adding Platform-Tools lets you type `adb` instead of its full path.
-
-1. In the Windows Start menu, search for **Edit environment variables for your account** and open it.
-2. Under your user variables, select **Path → Edit → New**.
-3. Add `C:\Android\platform-tools` (the directory containing `adb.exe`, not the executable itself). Keep the existing entries and confirm the dialogs.
-4. Close and reopen PowerShell, then check:
-
-   ```powershell
-   adb version
-   adb devices
-   ```
-
-After that, you can omit `--adb` when running `rope_jumper.py`. The full-path commands in this guide continue to work.
-
-</details>
 
 ADB uses the USB cable to connect the PC to the phone. The Remote Play session between the phone and the console uses the network. No rooted phone, emulated DualSense, or third-party Remote Play client is needed.
 
@@ -141,24 +145,24 @@ The default coordinates, `811, 1664`, are from the original test phone. They are
 Validate that one press works while you are at a safe screen in the game, such as the jump-rope starting position:
 
 ```powershell
-& "C:\Android\platform-tools\adb.exe" shell input swipe 811 1664 811 1664 133
+adb shell input swipe 811 1664 811 1664 133
 ```
 
-Replace both coordinate pairs with your own values. This is a stationary touch held for **133 ms**, not a sliding gesture. The PS Remote Play app converts it into a controller button press. If this does not trigger the expected action, solve the coordinate or input issue before testing the algorithm.
+Replace both coordinate pairs with your own values. This is a stationary touch held for **133 ms**, not a sliding gesture. The PS Remote Play app converts it into a controller button press. If this does not trigger the expected action, solve the coordinate or input issue before testing the algorithm. After this test, restore the minigame to its starting position with the counter at zero before running the script.
 
 ## Usage
 
 1. Bring Vivi to the jump-rope girls in Alexandria.
 2. Accept the challenge and advance the dialogue manually until the counter says **0** and the exclamation bubble above Vivi indicates that the game is ready for its first jump.
 3. Leave the official PS Remote Play app in the foreground on the phone, with its virtual Cross button visible.
-4. In PowerShell, open the repository directory (the folder containing `rope_jumper.py`) and run the script. Use your button coordinates and, if necessary, replace the ADB path:
+4. In PowerShell, open the repository directory (the folder containing `rope_jumper.py`) and run the script with your button coordinates:
 
    ```powershell
-   python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664
+   python rope_jumper.py --x 811 --y 1664
    ```
 
 5. Press Enter in the terminal to start a five-second countdown. Do not press Cross yourself or interact with the phone during the attempt.
-6. Watch the game. If Vivi trips, a dialogue opens, or you reach the desired score, stop the program immediately with **F9**, **Q**, **Esc** (focused Windows terminal), or **Ctrl+C**. The script does not automatically detect the trophy or the end of a round.
+6. Watch the game. If Vivi trips, a dialogue opens, or you reach the desired score, request a stop using **F9**, **Q**, **Esc** (focused Windows terminal), or **Ctrl+C**. F9/Q/Esc are polled between ADB sends; a send already in progress may finish before the stop is processed. Wait for the `END` message before resetting the minigame. The script does not automatically detect the trophy or the end of a round.
 7. Reset the minigame manually using the phone. Return to the zero-counter starting position and press Enter in the script's prompt to try again, or Q to exit.
 
 A normal 1,000-jump sequence takes about **6 minutes and 55 seconds** from the first command, called **X0**.
@@ -176,8 +180,8 @@ A normal 1,000-jump sequence takes about **6 minutes and 55 seconds** from the f
 For example:
 
 ```powershell
-python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664 --delay 10
-python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --serial YOUR_DEVICE_SERIAL --x 811 --y 1664
+python rope_jumper.py --x 811 --y 1664 --delay 10
+python rope_jumper.py --serial YOUR_DEVICE_SERIAL --x 811 --y 1664
 python rope_jumper.py --help
 ```
 
@@ -212,9 +216,9 @@ The official Android PS Remote Play app accepted stationary touches sent through
 | Input method | Observed result |
 | --- | --- |
 | Chiaki-based attempts | Highly variable; occasionally over 100 jumps |
-| Official Android Remote Play | More than 2,000 consecutive jumps; run stopped manually |
+| Official Android Remote Play | More than 3,000 consecutive jumps, directly observed by the author; run stopped manually |
 
-The run was stopped after exceeding 2,000 jumps without a failure. This result was considered sufficient to validate the model in the tested setup.
+I directly observed the in-game counter exceed 3,000 consecutive jumps and stopped the run manually, without a failure. The program does not read or automatically record the game's score. This result was considered sufficient to validate the model in the tested setup.
 
 ## Data mining and source scripts
 
@@ -267,14 +271,14 @@ In particular:
 - Use only one intentional button-down/up action per window; avoid repeated blind presses.
 - Aim at the midpoint of the valid ticks, maximizing the margin to either edge of the window.
 
-For a regular cycle with a fixed phase increment `Δ`, the number of ticks between resets is `ceil(160 / Δ)`. The diagram below illustrates the **initial speed: 8 phase units per tick while the current score is 0–19**, before the 20th jump is counted. It shows a regular cycle without a speed transition: a complete cycle takes **20 ticks**. At the model's clock rate of **30000/1001 Hz**, each tick lasts **1001/30000 second**, so this cycle lasts **667.333… ms**.
+For a regular cycle with a fixed phase increment `Δ`, the number of ticks between resets is `ceil(160 / Δ)`. The diagram below illustrates the **initial speed: 8 phase units per tick while the current score is 0–19**. The example excludes startup at X0 and the cycle that counts the 20th jump, because that cycle changes speed before it ends. A regular cycle at this speed takes **20 ticks**. At the model's clock rate of **30000/1001 Hz**, each tick lasts **1001/30000 second**, so this cycle lasts **667.333… ms**.
 
 <p align="center">
   <a href="Images/rope-phase-cycle.svg">
-    <img src="Images/rope-phase-cycle.svg" alt="Initial-speed example for current score 0 to 19, excluding the transition cycle: 20 ticks with increment 8, X authorization at ticks 0 through 9, target at tick 4.5 and reset at tick 20, using the 30000/1001 Hz model clock" width="100%">
+    <img src="Images/rope-phase-cycle.svg" alt="Initial-speed example for current score 0 to 19, excluding startup and speed transitions: 20 ticks with increment 8, X authorization at ticks 0 through 9, target at tick 4.5 and reset at tick 20, using the 30000/1001 Hz model clock" width="100%">
   </a>
   <br>
-  <em>Regular cycle at the initial speed, before the transition at 20 jumps. Green dots mark eligible ticks with phase below 80; the blue diamond marks their center, at local tick 4.5 (150.150 ms after the reset). Phase 80 closes the window, and reaching 160 resets the phase to zero. A new accepted X sets the authorization flag; the score crossing consumes it.</em>
+  <em>Regular cycle at the initial speed, excluding startup and speed transitions. Green dots mark eligible ticks with phase below 80; the blue diamond marks their center, at local tick 4.5 (150.150 ms after the reset). Phase 80 closes the window, and reaching 160 resets the phase to zero. A new accepted X sets the authorization flag; the score crossing consumes it.</em>
 </p>
 
 Here, **local tick 0 is a cycle reset, not X0**, and the attempt is assumed to be ongoing and valid. Phase values are shown after each simulated update. The phase reaches 88 at local tick 11; because `command_windows()` checks the score crossing before the next phase advance, it counts that jump at the start of tick 12. The phase counter and authorization flag are distinct variables: in Alexandria/Square, they are `VAR_GlobInt16_37` and `VAR_GlobUInt8_42`, respectively.
@@ -328,7 +332,7 @@ Two independent investigations led to the model: the Steam game's event engine e
 
   If calls occur at **30000/1001 Hz** (approximately 29.97 Hz), one every **33.366667 ms**, and there are no additional catch-up calls, the minigame's logic will follow this lower frequency despite its nominal 30 Hz configuration. This is a conditional explanation based on the Steam code; the internal call cadence on PS5 was not measured directly.
 - **Visual timing (PS5):** before the DLL investigation, experimental versions with optimizers already pointed to a logical tick of 1001/30000 second. The optimizer logs document a fit of **29.969964 Hz**, calculated from 237 selected balloon-appearance events. This is very close to the exact rational frequency of 30000/1001 Hz. The measurement uses received video timestamps, not a direct read of the PS5's clock.
-- **End-to-end validation:** the run exceeding 2,000 jumps used a frequency of 30000/1001 Hz. Attempts with the fixed 30 Hz version fell short of 300 jumps.
+- **End-to-end validation:** the run exceeding 3,000 jumps, which I observed directly and stopped manually, used a frequency of 30000/1001 Hz. Attempts with the fixed 30 Hz version fell short of 300 jumps.
 
 <p align="center">
   <a href="Images/clock-accuracy.svg">
@@ -420,19 +424,21 @@ Across these 3,000 windows, the smallest distance from the center to either elig
 
 ## Comparison with Septomor and QueueTip
 
-The [original FF9 Jump Rope Script](https://github.com/septomor/FF9-Jump-Rope-Script) was created by **Septomor**, and later incorporated **QueueTip's** implementation. Both can be found in [Jump.ahk](https://github.com/septomor/FF9-Jump-Rope-Script/blob/master/Jump.ahk), in the `SeptS` and `QueueTipS` routines.
+The [original FF9 Jump Rope Script](https://github.com/septomor/FF9-Jump-Rope-Script) was created by **Septomor**, and later incorporated **QueueTip's** implementation. Both can be found in [Jump.ahk](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk), in the `SeptS` and `QueueTipS` routines.
+
+The nominal button-press times, deltas and synchronization range are calculated from `Jump.ahk` at [commit 2e4099a](https://github.com/septomor/FF9-Jump-Rope-Script/commit/2e4099a64d7c7598bebff220a62fe6a8a9d16b82), dated December 14, 2020. The code and history links are pinned to that revision to keep the calculations reproducible.
 
 I initially tried these community solutions without success. In the Chiaki tests, the most likely cause of failure was command delivery to the console. The official PC app presented a different problem: it did not recognize software-generated input.
 
-The earlier scripts approximate the rhythm with integer-millisecond intervals, use an adjustable initial latency, and share a balancing routine to correct measured timing deviations. QueueTip uses a pixel change for initial synchronization; Septomor uses a fixed startup wait. Both also use visual failure detection to restart attempts.
+The combined version used in this comparison approximates the rhythm with integer-millisecond intervals, uses an adjustable initial wait, and shares a balancing routine to correct measured execution-time deviations. QueueTip uses a pixel change for initial synchronization; Septomor uses a fixed startup wait. Both also use visual failure detection to restart attempts. This version must be distinguished from the earlier implementations described below.
 
-The presence of interval constants and timing adjustments suggests a possible empirical origin, but **this is an inference from reading the code, not confirmation of the development method**. We do not know whether Septomor and QueueTip arrived at these values through measurements, deduction, trial and error, or a combination of methods. The code lets us describe how the scripts work, but does not establish how their authors developed them.
+Septomor's and QueueTip's original posts from September and October 2017 document **extensive experimental development**. Septomor directly investigated command acceptance windows; QueueTip tested timing, press duration, visual recognition and compensation for accumulated errors. Although the origin of every individual constant cannot be reconstructed, the experimental nature of their work is documented by the authors themselves. The historical sources and results are detailed below.
 
-The new algorithm instead computes every command from the extracted phase and authorization rules.
+RopeJumpFF9 takes a different approach: it derives intervals and authorization windows directly from the minigame's internal logic, extracted through data mining, and uses experiments to validate the effective clock and command delivery reliability.
 
-| Feature | Septomor / QueueTip (combined original implementation) | This implementation |
+| Feature | Septomor / QueueTip (combined implementation) | RopeJumpFF9 |
 | --- | --- | --- |
-| Timing calculation | Interval constants defined in the code; origin of the values unconfirmed | Field-script-derived phase simulation |
+| Timing calculation | Constants determined and refined experimentally | Windows derived by simulating the game's state machine |
 | Regular intervals | 667, 532, 467, 433, 383, 400/401 ms | Exact logical ticks converted at 30000/1001 Hz |
 | Alternating section | 383 ms average, plus a one-off correction | Explicitly modeled alternating phases and window centers |
 | Speed transitions | Change the interval at specific counters | Simulate the phase change and calculate the new window |
@@ -441,9 +447,87 @@ The new algorithm instead computes every command from the extracted phase and au
 | Recovery | Visual failure detection and restart | Manual stop and restart |
 | Input transport | AutoHotkey / PC Remote Play pathway | ADB / official Android Remote Play pathway |
 
+### Historical development and experiments
+
+The [repository](https://github.com/septomor/FF9-Jump-Rope-Script), its [commit history](https://github.com/septomor/FF9-Jump-Rope-Script/commits/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/) and the developers' posts document several generations of the algorithms:
+
+| Date | Event |
+| --- | --- |
+| 2017-09-24 | Development of Septomor's original implementation. |
+| September 2017 | QueueTip develops an implementation with timing-error balancing and visual recognition. |
+| 2017-09-30 | Septomor publishes a revision with experimental results exceeding 1,200 jumps. |
+| 2017-10-03 | Septomor presents an experimental C++ executable. |
+| 2017-10-04 | Septomor states his intention to use absolute frame numbers. |
+| 2020-06-07 | Septomor incorporates QueueTip's timing logic into his repository. |
+| 2020-10-27 | Septomor publishes an update for Remote Play changes, with a default `latency` of 710 ms. |
+
+The June 2020 integration is recorded in [commit 36dd323](https://github.com/septomor/FF9-Jump-Rope-Script/commit/36dd3230277d7ed3a839d81081b01463a1f42751). **The combined version analyzed here is not mathematically equivalent to the original 2017 implementation.**
+
+A [known 2017 revision](https://github.com/septomor/FF9-Jump-Rope-Script/pull/2/files) used an initial 50 ms press, an initial 850 ms wait, alternating waits of 593 and 588 ms during the early jumps, alternating waits of 460 and 440 ms in the next range, and several corrections at specific points in the sequence. These values are **programmed waits**, not necessarily complete intervals between the starts of button presses.
+
+The [combined version analyzed here](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk) instead uses a nominal initial 100 ms press, default `latency = 710`, intervals of 667, 532, 467, 433, 383 and 400/401 ms, an elapsed-time balancer, and a timing routine shared by the Septomor and QueueTip modes. **Values of `latency` from different generations are therefore not directly interchangeable.**
+
+#### Septomor: measuring acceptance windows
+
+On September 28, 2017, Septomor described numerous tests to identify when the game accepted a new command and published the following estimates for jumps 2 through 19. The RopeJumpFF9 column is a mathematical comparison with regular cycles at the initial speed, excluding startup and speed transitions. [Source: developer's post](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/4/).
+
+| Parameter | Septomor's reported estimate | RopeJumpFF9 |
+| --- | ---: | ---: |
+| Authorization window | 310 ± 15 ms | 300.300 ms between the eligible endpoint ticks |
+| Interval without authorization | 333 ms | 10 ineligible ticks, corresponding to 333.667 ms |
+| Complete cycle | 643 ± 15 ms | 667.333 ms |
+
+Our model identifies ten consecutive eligible ticks, numbered locally from 0 to 9. The distance from the first to the last is **nine ticks**, or **300.300 ms** at 30000/1001 Hz. Septomor's estimate of 310 ± 15 ms is close to that result, but the exact convention he used to measure the temporal endpoints is unknown.
+
+The ten eligible tick positions and ten ineligible tick positions form a 20-tick cycle. The eligible endpoint span covers only nine intervals; adding it to ten ineligible tick periods does not cover the whole cycle. Likewise, the experimental total of **643 ± 15 ms must not be equated with the model's 667.333 ms cycle**.
+
+#### Septomor: results reported on September 30, 2017
+
+Septomor published the results of the last four attempts made with a revision of his algorithm:
+
+| Attempt | Reported jumps |
+| ---: | ---: |
+| 1 | 1,264 |
+| 2 | 1,299 |
+| 3 | 1,299 |
+| 4 | 1,268 |
+
+The mean is **1,282.5 jumps**. [Source: developer's results](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/8/).
+
+#### Septomor: C++ and absolute frames
+
+On October 3, 2017, Septomor presented **Vivi Jumps.exe**, an experimental C++ executable. His reported experiments included:
+
+| BPM | Jumps |
+| ---: | ---: |
+| 68 | 352 |
+| 67.69 | 476 |
+
+On October 4, he reported consistently reaching 200 jumps and said he intended to incorporate absolute frame numbers to improve precision and remove dependence on luck. This proposal is conceptually similar to RopeJumpFF9's absolute scheduling, but **the available sources do not confirm that he completed it**. Sources: [C++ discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/11/), [timing experiments](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/12/) and [absolute-frame proposal](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/13/).
+
+#### QueueTip: timing experiments and error balancing
+
+QueueTip's observations survive both in his replies and in reproductions of his post by other participants. Sources: [early discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/4/) and [preserved development account](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/14/).
+
+| Investigated aspect | Reported result |
+| --- | --- |
+| Press duration | Presses lasting 70–100 ms produced better results. |
+| Faster ranges | A 70 ms press worked better in his tests. |
+| AutoHotkey | Timing deviations of approximately 10–20 ms. |
+| Visual detection | Frame-rate variations could delay commands. |
+| Remote Play | He considered latency relatively unimportant with a stable wired connection. |
+| Replaying human inputs | He tried recording his presses while following a video of 1,000 jumps, without success. |
+| Timing | He adopted constant intervals within each speed range. |
+| Compensation | He developed a balancer to recover timing errors from previous iterations. |
+| Additional adjustments | He introduced empirical realignments to reach 1,000 jumps. |
+
+The balancer corrects execution deviations relative to the programmed periods; it does not determine whether those periods exactly represent the game's logical clock. For example, if a planned 400 ms interval takes 410 ms, the balancer tries to compensate for the extra 10 ms in the next interval. RopeJumpFF9 instead calculates every deadline directly from X0.
+
+QueueTip's original version included an empirical 50 ms correction at `i = 201`. In the [combined implementation](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk), that correction is commented out, while the 20 ms correction at `i = 260` remains active. The nominal comparisons below include only the active correction.
+
 ### Comparison of button-press times
 
-The table compares the start of each button press at the same milestones as the window table. The predicted score is our model's score before the next command: row 999 corresponds to the command authorizing jump 1,000.
+The table compares the start of each button press for the combined implementation at selected milestones from the window table. It does not reconstruct the 2017 revisions. The predicted score is our model's score before the next command: row 999 corresponds to the command authorizing jump 1,000.
 
 **Nominal times in milliseconds since X0, using `latency = 710` in Septomor and QueueTip.** In the QueueTip column, **D** is the time from X0 until the pixel change is detected; this depends on the received video and is not determined by the `latency` variable.
 
@@ -462,7 +546,7 @@ The table compares the start of each button press at the same milestones as the 
 
 Delta is Septomor minus our model: negative values indicate presses earlier than the window center; positive values indicate later presses. It is calculated before rounding the displayed times.
 
-Septomor and QueueTip share the `timings` routine in the [compared code](https://github.com/septomor/FF9-Jump-Rope-Script/blob/master/Jump.ahk), but have different starting references. The simulation includes interval changes, the 20 ms correction at `i = 260`, and the 401 ms sections, with ideal execution and no extra delays. Values are rounded only for display.
+Septomor and QueueTip share the `timings` routine in the [compared code](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk), but have different starting references. The simulation includes interval changes, the 20 ms correction at `i = 260`, and the 401 ms sections, with ideal execution and no extra delays. Values are rounded only for display.
 
 At the final command for 1,000 jumps, Septomor is approximately **184.317 ms early** relative to the center predicted by the model. For QueueTip, the difference is **D − 504.317 ms**; without measuring D, there is no single absolute value. These times are nominal projections of the sequence, not a claim that each attempt would reach the indicated score.
 
@@ -470,24 +554,41 @@ The difference varies at speed transitions because the older algorithms use inte
 
 In particular, the newer approach is more precise **mathematically**, not merely because it uses Python rather than AutoHotkey. An alternative language with a high-resolution monotonic clock and absolute deadlines could implement the same model. The authors' work was an important benchmark and demonstrated years ago that deterministic automation was feasible.
 
-### Why did `latency` adjustments work?
+### `latency` reports and mathematical comparison
 
-Community reports describe a process of trial and error to align the scripts with the game. These reports describe adjustments made by people using the scripts, not the authors' development process. A few examples, without identifying participants:
+Community reports describe attempts to align the scripts with the game by changing `latency`. The tables separate results before and after the June 2020 integration.
 
-| Report | `latency` adjustment and outcome |
-| --- | --- |
-| [Community discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4) | A September 28, 2017 report describes reaching 1,020 jumps after lowering `latency` to 835 ms, following several attempts with a historical version of Septomor's script. |
-| [PS4 and PS5 setup guide](https://fuzzfinger.com/ff9-jump-rope-script-1000-jumps-ps4-ps5/) | Reduction from the default of 710 to 630 ms, with success using the Septomor option. |
-| [Community discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4) | After testing several values, a run at 840 ms exceeded 200 jumps; success came within the next three attempts at 838 ms. |
-| [Community discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4) | One report describes using 822 ms with low network utilization and 842 ms with higher utilization. |
+#### Reports before the June 2020 integration
 
-These numbers are reported settings, not universal recommendations or controlled latency measurements. In the [original code](https://github.com/septomor/FF9-Jump-Rope-Script/blob/master/Jump.ahk), `latency` is a programmed wait: Septomor applies it after releasing X0 and before the next press; QueueTip waits `latency - 220` after detecting a pixel change. In Septomor, the nominal interval from the start of X0 to the next press is `100 + latency` ms. It is neither an internet measurement nor the time until the first visible jump: X0 already starts the minigame.
+| Date | `latency` | Reported outcome |
+| --- | ---: | --- |
+| 2017-09-28 | 835 ms | 1,020 jumps. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/4/). |
+| 2018-07-03 | 822 and 842 ms | Between 770 and 860 jumps; no trophy with Septomor. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/24/). |
+| 2020-03-31 | 840 ms | More than 200 jumps. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/27/). |
+| 2020-03-31 | 838 ms | Trophy earned. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/27/). |
 
-The variable's name invites an ambiguous interpretation. Some community guidance associates it with connection quality, such as the [guide recommending a reduction from 710 to 640 or 630](https://fuzzfinger.com/ff9-jump-rope-script-1000-jumps-ps4-ps5/). This shows an association between the setting and the network. The network can affect command delivery; however, the value entered in `latency` controls a local pause, rather than measuring ping or automatically correcting the connection.
+The participant who reported 822 and 842 ms later earned the trophy with a modified QueueTip version, not Septomor.
+
+#### Reports after the integration
+
+| Date | `latency` | Reported outcome | Platform |
+| --- | ---: | --- | --- |
+| 2021-02-25 | 680 ms | Trophy earned. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/31/). | PS4 |
+| 2021-09-22 | 710 ms | Trophy earned using the default settings. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/31/). | PS5 |
+| 2021-10-11 | 680 ms | More than 1,100 jumps using the October 2020 update. [Source](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4/page/31/). | PS4 |
+| September 2026 | 630 ms | More than 1,000 jumps using the Septomor option in the combined interface. [Source](https://fuzzfinger.com/ff9-jump-rope-script-1000-jumps-ps4-ps5/). | PS4/PS5 guide |
+
+The Fuzzfinger guide does not identify the exact commit used. A separate [Japanese success report at 640 ms](https://note.com/tentowa211026/n/nff8ac66afc6e) used a variant whose default was 650 ms. Its revision is unidentified, so it is not automatically equivalent to the combined implementation analyzed here.
+
+#### What `latency` controls
+
+In the [combined code](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk), `latency` is a programmed wait: Septomor applies it after releasing X0 and before the next press; QueueTip waits `latency - 220` after detecting a pixel change. In Septomor, the nominal interval from the start of X0 to the next press is `100 + latency` ms. It is neither an internet measurement nor the time until the first visible jump: X0 already starts the minigame. These formulas describe the combined version, not every historical revision.
+
+The variable's name invites an ambiguous interpretation. Some community guidance associates it with connection quality, such as the [guide recommending a reduction from 710 to 640 or 630](https://fuzzfinger.com/ff9-jump-rope-script-1000-jumps-ps4-ps5/). The network can affect command delivery; however, the value entered in `latency` controls a local pause, rather than measuring ping or automatically correcting the connection.
 
 **The imprecision lies in alignment and timing approximations, not in the minigame's rules.** From the first command accepted in the correct starting state, the extracted logic is entirely deterministic: as long as jumps remain authorized, the phase, speed changes and authorization windows follow the same sequence of ticks. What can vary is execution on the PC and command delivery to the console.
 
-The model explains why several settings could work: **the command needed to arrive within the authorization window, not exactly at its center**. For each command, the logical condition is:
+The model explains how an alignment adjustment can help in principle: **a command needs to arrive within its authorization window, not exactly at its center**. For each command, the logical condition is:
 
 ```text
 first_tick[n] <= observed_tick[n] <= last_tick[n]
@@ -497,46 +598,60 @@ Here, `observed_tick[n]` is the tick when the game recognizes the command, and t
 
 For example, at score 200, the model allows ticks **2880 through 2884**, centered on **2882**. A command recognized at tick 2881 or 2883 is also valid: it is about **33.367 ms** before or after the center. The distance from the center to either endpoint is **66.733 ms**. These are positions on the model's logical timeline, not a guarantee of equivalent tolerance at the local ADB or Remote Play call.
 
-#### Septomor deltas with the values discussed by the community
+#### Nominal deltas for the combined Septomor implementation
 
-**Only Septomor's `latency` variable changes in this comparison. Our model remains fixed**, targeting the centers calculated at 30000/1001 Hz. We use the same code and intervals as in the preceding table. Values 630, 822, 838, 840 and 842 come from the cited reports; 710 is the default. Applying them here to Septomor is a comparative simulation, not a reproduction of each report's environment or script variant.
+**Only Septomor's `latency` variable changes in this comparison. RopeJumpFF9 remains fixed**, targeting the centers calculated at 30000/1001 Hz. We use the combined code and the same intervals as in the button-press table, with ideal execution and no extra delays. The values 630, 680 and 710 ms appear in post-integration reports. **834 ms is the integer setting that maximizes the smallest nominal margin across the 999 commands.**
 
-The first row shows the distance from the center to the first and last valid ticks. The remaining rows show the delta from our model, in ms: negative means early; positive means late. Our model's zero delta means it targets its own calculated center, not that physical delivery has zero error. **Bold** values exceed the tick endpoints used in this nominal comparison.
+All values below are in **milliseconds**. The first row shows the distance from the center to each eligible endpoint; the remaining rows show deltas relative to the center. Negative values mean early; positive values mean late. RopeJumpFF9's zero delta means it targets its own calculated center, not that physical delivery has zero error. **Bold** values exceed the eligible endpoints in this nominal comparison.
 
-| Reference / Septomor `latency` | Score 1 | Score 100 | Score 200 | Score 300 | Score 999 |
+| Reference | Score 1 | Score 100 | Score 200 | Score 300 | Score 999 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Center-to-endpoint margin (ms) | ±150.150 | ±100.100 | ±66.733 | ±83.417 | ±83.417 |
-| Our model's delta (ms) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| 630 ms | **−187.583** | **−106.433** | **−149.733** | **−184.717** | **−264.317** |
-| 710 ms (default) | −107.583 | −26.433 | **−69.733** | **−104.717** | **−184.317** |
-| 822 ms | +4.417 | +85.567 | +42.267 | +7.283 | −72.317 |
-| 838 ms | +20.417 | **+101.567** | +58.267 | +23.283 | −56.317 |
-| 840 ms | +22.417 | **+103.567** | +60.267 | +25.283 | −54.317 |
-| 842 ms | +24.417 | **+105.567** | +62.267 | +27.283 | −52.317 |
+| Margin to eligible endpoints | ±150.150 | ±100.100 | ±66.733 | ±83.417 | ±83.417 |
+| RopeJumpFF9 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Septomor 630 ms | **−187.583** | **−106.433** | **−149.733** | **−184.717** | **−264.317** |
+| Septomor 680 ms | −137.583 | −56.433 | **−99.733** | **−134.717** | **−214.317** |
+| Septomor 710 ms | −107.583 | −26.433 | **−69.733** | **−104.717** | **−184.317** |
+| Septomor 834 ms — nominal integer optimum | +16.417 | +97.567 | +54.267 | +19.283 | −60.317 |
 
 At score 200, the **−69.733 ms** delta with `710` is already **3.000 ms before** the first valid tick, which is 66.733 ms from the center. At score 300, the early press exceeds that endpoint by **21.300 ms**; at 999, by **100.900 ms**. Thus, the default does not merely approach the limits: in this ideal projection, it exceeds them. These are instants on the model's logical timeline; actual recognition depends on button sampling and delivery. The table projects the sequence even beyond a possible failure and does not check every jump between milestones.
 
-**Reducing Septomor's `latency` moves commands earlier; increasing it moves them later.** When a command is near the late edge, a small reduction can move it further inside. For example, reducing 840 to 838 improves the margin against late arrival at score 200 by 2 ms: from approximately 6.467 to 8.467 ms. This is consistent with the reported improvement, but does not prove its cause or guarantee that the entire sequence fits inside the windows.
+**Reducing Septomor's `latency` moves commands earlier; increasing it moves them later.** A reduction can help a command near the late edge, but worsens a command that is already too early. More than one setting could work if every command is recognized on an eligible tick. This explains the general effect of alignment changes, not the cause of a particular historical success.
 
-Reducing Septomor from **710 to 630**, however, moves everything another 80 ms earlier and worsens the negative deltas in this simulation. **The reported success at 630 is not explained by that reduction alone under the same assumptions as our model.** Differences in execution, starting reference, button recognition or the variant used in that environment would need to be measured. A constant delay shared by all commands does not resolve this difference, since it cancels relative to X0. The reports lack these measurements, so we cannot determine the exact cause.
+**The reported post-integration successes at 630, 680 and 710 ms are not reproduced by this idealized simulation of the combined implementation. This is an unresolved discrepancy.** Reducing 710 to 630 moves the sequence another 80 ms earlier and worsens its negative deltas under the same assumptions. The pre-integration successes at 835 and 838 ms cannot validate the combined version's prediction either.
 
-What the model demonstrates is that adjustments can move commands into or out of windows, depending on which side they were already on. More than one value can work if **every** command is recognized on an allowed tick. This explains the possibility of success with different settings, without making a reduction in `latency` a universal rule.
+Possible factors include differences between revisions, timer resolution, delays introduced by AutoHotkey execution, balancer resets, the initial time reference, and how the game recognizes commands. There are insufficient measurements to establish which factors, if any, explain the reported outcomes. A constant transport delay shared by all commands cancels relative to X0 and is not, by itself, an explanation.
 
-The initial adjustment could also partly offset drift from approximate intervals over a finite run. However, a fixed shift does not correct the clock frequency, differences between windows at speed transitions, or variable delivery delays. Our model calculates each window and targets its center to maximize the available margin; execution still depends on a well-aligned origin and reliable command delivery.
+A fixed initial shift can partly offset accumulated differences over a finite sequence, but cannot correct the clock frequency, transition-specific differences, or variable delivery delays. The model demonstrates the window constraints; it does not reconstruct the execution conditions of these reports.
 
 #### Nominal synchronization range across all windows
 
 <p align="center">
   <a href="Images/latency-range.svg">
-    <img src="Images/latency-range.svg" alt="Calculated Septomor synchronization interval from 830.900 to 836.533 ms alongside community settings" width="100%">
+    <img src="Images/latency-range.svg" alt="Septomor latency: pre-June-2020 reports at 822, 835, 838, 840 and 842 ms separated from later reports at 630, 680 and 710 ms; conditional mathematical range of 830.900–836.533 ms for the combined version" width="100%">
   </a>
   <br>
-  <em>Mathematical prediction for all 999 post-X0 commands: the intersection of the allowed initial offsets is 830.900–836.533 ms. Community settings are historical reports, not controlled measurements under identical conditions.</em>
+  <em>The two report groups belong to different algorithm generations. The green band is a mathematical prediction for the combined version under the simulation assumptions: 830.900–836.533 ms across all 999 post-X0 commands. Historical successes at 835 and 838 ms do not validate that prediction; later successes at 630, 680 and 710 ms remain unexplained by the idealized simulation.</em>
 </p>
 
-This interval uses the same Septomor sequence as the tables, including its initial 100 ms button hold, and the first and last eligible ticks from `command_windows()`. For each score, subtract the elapsed Septomor intervals and the initial 100 ms from both window endpoints. The largest lower bound (score 799) and smallest upper bound (score 100) define the intersection. Its width is only **5.633 ms**; this is the shared allowance for a single fixed startup setting, not the width of an individual jump window.
+The range uses the same combined Septomor sequence as the tables, including its initial 100 ms button hold, the intervals of 667, 532, 467, 433, 383 and 400/401 ms, the active 20 ms correction, and the first and last eligible ticks from `command_windows()`. For each score from 1 through 999, subtract the elapsed Septomor intervals and the initial 100 ms from both window endpoints. The largest lower bound (score 799) and smallest upper bound (score 100) define the exact intersection:
 
-The plotted **835 ms** setting lies inside that nominal interval; **838 ms** is approximately **1.467 ms** above it. The success report marked in the SVG is documented on [Community discussion](https://www.playstationtrophies.org/forum/topic/293235-working-on-hail-to-the-king-script-version-for-ps4). A September 29, 2017 summary in the same discussion also lists 835 among the settings reported to work. These are community reports, not controlled validation of the calculated interval. Historical script variants, button sampling and delivery can differ from this projection. The interval is therefore not a recommended replacement parameter or a guarantee of success.
+**`8309/10 ms ≤ latency ≤ 12548/15 ms`**, or **830.9 to 836.533333… ms**, including both endpoints.
+
+Its exact width is `169/30 ms` (**5.633333… ms**). This is the shared allowance for a single fixed startup setting, not the width of an individual jump window. Keeping Septomor's intervals and corrections unchanged, the midpoint of this intersection gives the **continuous mathematical optimum: `50023/60 ms`, or 833.716666… ms**.
+
+The whole-millisecond restriction comes from the wait calls used by the AutoHotkey implementation: the [`Sleep` command](https://github.com/AutoHotkey/AutoHotkey/blob/v1.1/source/script.cpp#L15882) converts the duration to an integer, and `DllCall("Sleep", "UInt", ...)` calls the [Windows `Sleep` function](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep), which also takes integer milliseconds. These calls therefore cannot directly request the fractional optimum. This argument granularity does not guarantee execution accurate to 1 ms.
+
+Among the integer settings within the range (**831 through 836 ms**), **834 ms** maximizes the smallest margin to an eligible endpoint across the 999 commands. RopeJumpFF9 calculates the center of each window individually.
+
+| Metric | Septomor | RopeJumpFF9 |
+| --- | ---: | ---: |
+| Optimal initial setting in whole milliseconds | 834 ms | Unnecessary in the ideal model |
+| Smallest nominal margin for early or late input | 2.533 ms | 66.733 ms |
+| Relative margin | 1× | 26.3× |
+
+With `latency = 834`, Septomor's nominal margin is **3.100 ms for early input** and **2.533… ms for late input**; the smaller one defines the minimum margin across the sequence. RopeJumpFF9's margin is the smallest distance between a center and its eligible endpoints: **66.733… ms**. The ratio of these margins, calculated before rounding, is approximately **26.3×**. These are mathematical margins under ideal conditions; variations in command execution and delivery consume part of the available margin.
+
+The graph separates reports before and after the June 2020 integration and shows the green range as a **conditional mathematical prediction**, not an experimentally established optimum. The **834 ms** setting is the integer optimum of this prediction. The historical reports at 835 ms (2017) and 838 ms (2020) predate integration and do not directly validate the combined version. The range is not a recommended replacement parameter or a guarantee of success.
 
 ### Why prioritize command delivery over adjusting `latency`?
 
@@ -547,6 +662,10 @@ The first command also provides the timing reference for subsequent commands. If
 Small variations are absorbed by the window's margin, provided they do not exceed it. This is not active latency correction: the script does not measure or recover late commands. A delay spike, a lost command or an unusually delayed first command can still invalidate the attempt.
 
 **If the published configuration fails on the first attempt, prioritize checking the starting state and improving command delivery reliability while keeping the timing parameters unchanged.** Check the coordinates, button recognition, USB connection, network stability, and PC and Android load. A single failure does not justify changing the 30000/1001 Hz frequency, the 133 ms hold duration or the calculated target times. Reassess the model only if reproducible measurements indicate different behavior in the game build.
+
+**What Septomor and QueueTip achieved through empirical investigation is impressive.** Through observation, timing measurements and repeated tests, they identified fundamental properties of the minigame and developed solutions capable of reaching 1,000 jumps, despite the limitations of the available tools.
+
+RopeJumpFF9 derives periods, transitions and authorization windows from the game's internal rules, without empirical approximations of the jump intervals. Experiments remain necessary to validate the effective frequency and command transport. Absolute deadlines calculated from X0 avoid accumulated rounding, and targeting window centers maximizes the mathematical margin for early and late inputs. Reliable command delivery remains indispensable.
 
 ## Adapting the algorithm to another input method
 
@@ -574,7 +693,7 @@ Before testing command delivery, validate the port against the 3,000 windows doc
 
 The model represents both the rules of each jump and the systematic difference between the nominal 30 Hz clock and the effective frequency observed in testing. It uses **exactly 30000/1001 Hz**, approximately **29.97002997 Hz**, to convert ticks into time. This difference is not a random fluctuation the script tries to guess: it is a fractional cadence incorporated into the calculation. The PS5's internal clock implementation was not measured directly, but this scheduling rate was supported by the tests.
 
-The scheduling precision was sufficient to complete **more than 2,000 consecutive jumps**, even while sending commands through ADB and the official Remote Play app on a smartphone. The result validates the combination of the model and delivery method in that attempt; reliable delivery remains necessary on every run.
+The precision of the mathematical model made it possible to perform **more than 3,000 consecutive jumps**, even while sending commands through ADB and the official Remote Play app on a smartphone. I directly observed the game's counter and stopped the run manually, without a failure.
 
 If an even more reliable way to send commands to the console becomes available, now or in the future, **the same mathematical logic can be ported to it**. Adapt the delivery layer, preserve absolute target times and verify the first command's timing reference. There is no need to rediscover the minigame's rhythm or search for new intervals through trial and error.
 
@@ -626,7 +745,7 @@ Thanks also to **Septomor and QueueTip** for their pioneering jump-rope scripts 
 - [Hades Workshop — Tirlititi's source repository](https://github.com/Tirlititi/Hades-Workshop)
 - [Hades Workshop — Qhimm discussion and tool information](https://forums.qhimm.com/index.php?topic=14315.0)
 - [Septomor / QueueTip — original FF9 Jump Rope Script](https://github.com/septomor/FF9-Jump-Rope-Script)
-- [Original AutoHotkey implementations in Jump.ahk](https://github.com/septomor/FF9-Jump-Rope-Script/blob/master/Jump.ahk)
+- [Compared AutoHotkey implementations in Jump.ahk (2e4099a)](https://github.com/septomor/FF9-Jump-Rope-Script/blob/2e4099a64d7c7598bebff220a62fe6a8a9d16b82/Jump.ahk)
 - [Chiaki-ng](https://github.com/chiaki-ng/chiaki-ng)
 - [chiaki-lib Python bindings](https://github.com/Rothen/chiaki-lib)
 - [Official PS Remote Play on mobile devices](https://www.playstation.com/en-us/support/games/playstation-remote-play-on-mobile-devices/)
