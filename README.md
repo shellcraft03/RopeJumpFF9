@@ -262,7 +262,7 @@ Two independent investigations led to the model: the Steam game's event engine e
   <em>Frequency comparison: the nominal Steam setting of 30 Hz, the model's exact rate of 30000/1001 Hz (approximately 29.970029970 Hz), and the reported experimental fit of 29.969964 Hz from 237 selected balloon-appearance events. The frequency axis starts at 29.965 Hz to show their proximity.</em>
 </p>
 
-The reported fit is approximately **0.000065970 Hz below** the model's frequency. The graph compares frequency values only; it does not infer RMS residuals or measurement uncertainty for these 237 events. The raw observations and analysis scripts are not included in this repository, so the experimental fit cannot yet be reproduced from its contents alone. Received video timestamps are not a direct measurement of the console's internal clock.
+The reported fit is approximately **0.000065970 Hz below** the model's frequency.
 
 The fractional frequency is **a scheduling rate supported by tests** in this setup. The value 30000/1001 was not found as a literal constant in the Steam DLL; its use is supported by the measurements and the successful run.
 
@@ -316,9 +316,9 @@ The game logic does not depend on a visual correction every jump, and the progra
 
 The [original FF9 Jump Rope Script](https://github.com/septomor/FF9-Jump-Rope-Script) was created by **Septomor**, and later incorporated **QueueTip's** implementation. Both can be found in [Jump.ahk](https://github.com/septomor/FF9-Jump-Rope-Script/blob/master/Jump.ahk), in the `SeptS` and `QueueTipS` routines.
 
-I initially tried these community solutions without success. In the Chiaki tests, the most likely cause of failure was command delivery to the console. The official PC app presented a different problem: it did not recognize software-generated input. These results do not establish that the original scripts are unreliable in other environments; many community members report success with them.
+I initially tried these community solutions without success. In the Chiaki tests, the most likely cause of failure was command delivery to the console. The official PC app presented a different problem: it did not recognize software-generated input.
 
-The earlier scripts approximate the rhythm with integer-millisecond intervals, use an adjustable initial latency, and share a balancing routine to correct measured timing deviations. QueueTip uses a pixel change for initial synchronization; Septomor uses a fixed startup wait. Both also use visual failure detection in the combined implementation.
+The earlier scripts approximate the rhythm with integer-millisecond intervals, use an adjustable initial latency, and share a balancing routine to correct measured timing deviations. QueueTip uses a pixel change for initial synchronization; Septomor uses a fixed startup wait. Both also use visual failure detection to restart attempts.
 
 The presence of interval constants and timing adjustments suggests a possible empirical origin, but **this is an inference from reading the code, not confirmation of the development method**. We do not know whether Septomor and QueueTip arrived at these values through measurements, deduction, trial and error, or a combination of methods. The code lets us describe how the scripts work, but does not establish how their authors developed them.
 
@@ -504,7 +504,7 @@ The message alone does not identify which cause occurred. Check PC and smartphon
 - **A late local command is not retried.** If the safety deadline predicted by the model has already passed, the script stops the attempt. Even a successful local call can arrive late at the console.
 - **A failure does not call for parameter adjustments.** Keep the published parameters and first investigate the starting state and command delivery reliability. The model already targets each window's center; shifting the sequence through trial and error reduces the available margin on one side.
 - If the virtual Cross button is not responding, verify the coordinates, ADB authorization, screen orientation and that official PS Remote Play is in the foreground.
-- If ADB reports that no device is connected, check the USB cable, authorization and drivers before changing the game timing.
+- If ADB reports that no device is connected, check the USB cable, authorization and drivers.
 - If commands become inconsistent, reduce unnecessary load on the PC and Android device, and check the network. Test a few isolated inputs before blaming the timing model.
 
 After use, disconnect Remote Play and revoke or disable USB debugging if you no longer need it.

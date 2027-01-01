@@ -505,7 +505,7 @@ A mensagem, sozinha, não identifica qual dessas causas ocorreu. Verifique a car
 - **Um comando local atrasado não é reenviado.** Se o prazo de segurança previsto pelo modelo já tiver passado, o script interrompe a tentativa. Mesmo uma chamada local bem-sucedida pode chegar atrasada ao console.
 - **Uma falha não pede ajustes de parâmetros.** Mantenha os parâmetros publicados e investigue primeiro o estado inicial e a confiabilidade da entrega dos comandos. O modelo já mira o centro de cada janela; deslocar a sequência por tentativa e erro reduz a margem disponível de um dos lados.
 - Se o botão virtual X não responder, verifique as coordenadas, a autorização do ADB, a orientação da tela e se o PS Remote Play oficial está em primeiro plano.
-- Se o ADB informar que não há dispositivo conectado, confira o cabo USB, a autorização e os drivers antes de alterar a temporização do jogo.
+- Se o ADB informar que não há dispositivo conectado, confira o cabo USB, a autorização e os drivers.
 - Se os comandos ficarem inconsistentes, reduza a carga desnecessária no PC e no Android e verifique a rede. Teste algumas entradas isoladas antes de atribuir o problema ao modelo de temporização.
 
 Após o uso, desconecte o Remote Play e revogue ou desative a depuração USB caso não precise mais dela.
