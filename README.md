@@ -39,24 +39,86 @@ The `requirements.txt` file lists no third-party Python packages, so the install
 
 ### Set up Android and ADB
 
-1. Install the official PS Remote Play app on Android and sign in normally.
-2. Install Android SDK Platform Tools on the PC. Add its directory to your PATH, or pass the full path to `adb.exe` with the script's `--adb` option.
-3. Enable Developer options and USB debugging on your Android device. The exact steps depend on its manufacturer; consult the [official ADB documentation](https://developer.android.com/tools/adb).
-4. Connect the phone to the PC with a USB data cable. If Windows does not recognize the phone, install the appropriate USB driver from the device manufacturer.
-5. On the PC, run:
+#### 1. Download and check ADB on Windows
+
+ADB is included in **SDK Platform-Tools**; you do not need to install Android Studio. These instructions use the full executable path, so **configuring PATH is optional**.
+
+1. Open the [official Platform-Tools download page](https://developer.android.com/tools/releases/platform-tools), select **Download SDK Platform-Tools for Windows**, and follow the download instructions.
+2. Right-click the downloaded ZIP file and select **Extract All**. Move the entire extracted `platform-tools` folder into `C:\Android`, creating that directory if necessary. Keep the files together rather than moving only `adb.exe`.
+3. In File Explorer, confirm that `adb.exe` is at `C:\Android\platform-tools\adb.exe`. If you choose a different directory, replace this path in every command below.
+4. Open PowerShell and run:
 
    ```powershell
-   adb devices
+   & "C:\Android\platform-tools\adb.exe" version
    ```
 
-6. Unlock the phone and approve the debugging authorization prompt for your trusted computer. The device should appear as `device`, not `unauthorized` or `offline`.
+The output should include `Android Debug Bridge version` and version information. This confirms that ADB runs on the PC; the phone does not need to be connected yet. In PowerShell, the `&` before a quoted executable path runs that program.
+
+#### 2. Enable USB debugging on Android
+
+1. Open **Settings → About phone** and find **Build number**, sometimes under **Software information**.
+2. Tap **Build number seven times** and enter the phone's unlock code if requested.
+3. Return to Settings, find **Developer options**, and enable **USB debugging**.
+
+Menu names and locations vary by manufacturer. See the [official Developer options guide](https://developer.android.com/studio/debug/dev-options) if you cannot find them.
+
+#### 3. Connect and authorize the phone
+
+1. Connect the unlocked phone to the PC using a **USB data cable**. For this initial setup, leave only the intended Android device connected and close any Android emulators.
+2. In PowerShell, run:
+
+   ```powershell
+   & "C:\Android\platform-tools\adb.exe" devices
+   ```
+
+3. On the phone, accept the **Allow USB debugging?** prompt for your PC. On your own trusted computer, you can also select **Always allow from this computer**. Then run the same command again. The [ADB documentation](https://developer.android.com/tools/adb) explains this authorization and the device states.
+4. Confirm that the phone's serial number is followed by **`device`**:
 
    ```text
    List of devices attached
    YOUR_DEVICE_SERIAL    device
    ```
 
-7. Connect the Android Remote Play app to the console and confirm you can operate it normally using the on-screen controls.
+`YOUR_DEVICE_SERIAL` is a placeholder: the actual output shows your device's identifier. Once it appears as `device`, install or open the official PS Remote Play app on Android, sign in, connect to the console, and check that its on-screen controls work.
+
+#### If ADB does not detect or authorize the phone
+
+| What you see | What to check |
+| --- | --- |
+| PowerShell cannot find `adb.exe` | Check the extraction directory and the full path. Use the `&` and quotes shown above. |
+| Only `List of devices attached`, with no device below it | Unlock the phone, confirm USB debugging is enabled, and try another data cable or USB port. If necessary, install the [manufacturer's USB driver](https://developer.android.com/studio/run/oem-usb). |
+| `unauthorized` | Accept the debugging prompt on the phone. If it does not appear, reconnect the USB cable with the screen unlocked. |
+| `offline` | Reconnect the phone and restart the ADB server using the commands below. |
+| More than one device or emulator | Disconnect the extra devices and close emulators before continuing. |
+
+If the connection remains `offline` or ADB stops responding, stop any running jump-rope attempt and restart the server:
+
+```powershell
+& "C:\Android\platform-tools\adb.exe" kill-server
+& "C:\Android\platform-tools\adb.exe" start-server
+& "C:\Android\platform-tools\adb.exe" devices
+```
+
+Wait until the phone appears as **`device`** before testing the jump-rope script.
+
+<details>
+<summary>Optional: add ADB to PATH</summary>
+
+PATH is the list of directories Windows searches when you enter a command. Adding Platform-Tools lets you type `adb` instead of its full path.
+
+1. In the Windows Start menu, search for **Edit environment variables for your account** and open it.
+2. Under your user variables, select **Path → Edit → New**.
+3. Add `C:\Android\platform-tools` (the directory containing `adb.exe`, not the executable itself). Keep the existing entries and confirm the dialogs.
+4. Close and reopen PowerShell, then check:
+
+   ```powershell
+   adb version
+   adb devices
+   ```
+
+After that, you can omit `--adb` when running `rope_jumper.py`. The full-path commands in this guide continue to work.
+
+</details>
 
 ADB uses the USB cable to connect the PC to the phone. The Remote Play session between the phone and the console uses the network. No rooted phone, emulated DualSense, or third-party Remote Play client is needed.
 
@@ -79,7 +141,7 @@ The default coordinates, `811, 1664`, are from the original test phone. They are
 Validate that one press works while you are at a safe screen in the game, such as the jump-rope starting position:
 
 ```powershell
-adb shell input swipe 811 1664 811 1664 133
+& "C:\Android\platform-tools\adb.exe" shell input swipe 811 1664 811 1664 133
 ```
 
 Replace both coordinate pairs with your own values. This is a stationary touch held for **133 ms**, not a sliding gesture. The PS Remote Play app converts it into a controller button press. If this does not trigger the expected action, solve the coordinate or input issue before testing the algorithm.
@@ -89,10 +151,10 @@ Replace both coordinate pairs with your own values. This is a stationary touch h
 1. Bring Vivi to the jump-rope girls in Alexandria.
 2. Accept the challenge and advance the dialogue manually until the counter says **0** and the exclamation bubble above Vivi indicates that the game is ready for its first jump.
 3. Leave the official PS Remote Play app in the foreground on the phone, with its virtual Cross button visible.
-4. Run the script on the PC:
+4. In PowerShell, open the repository directory (the folder containing `rope_jumper.py`) and run the script. Use your button coordinates and, if necessary, replace the ADB path:
 
    ```powershell
-   python rope_jumper.py --x 811 --y 1664
+   python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664
    ```
 
 5. Press Enter in the terminal to start a five-second countdown. Do not press Cross yourself or interact with the phone during the attempt.
@@ -114,7 +176,7 @@ A normal 1,000-jump sequence takes about **6 minutes and 55 seconds** from the f
 For example:
 
 ```powershell
-python rope_jumper.py --x 811 --y 1664 --delay 10
+python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664 --delay 10
 python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --serial YOUR_DEVICE_SERIAL --x 811 --y 1664
 python rope_jumper.py --help
 ```

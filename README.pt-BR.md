@@ -39,24 +39,86 @@ O arquivo `requirements.txt` não lista pacotes Python de terceiros, portanto o 
 
 ### Configurar o Android e o ADB
 
-1. Instale o aplicativo oficial PS Remote Play no Android e entre na sua conta normalmente.
-2. Instale o Android SDK Platform Tools no PC. Adicione seu diretório ao PATH ou informe o caminho completo de `adb.exe` pela opção `--adb` do script.
-3. Habilite as opções do desenvolvedor e a depuração USB no Android. As etapas exatas dependem do fabricante; consulte a [documentação oficial do ADB](https://developer.android.com/tools/adb).
-4. Conecte o celular ao PC com um cabo USB de dados. Se o Windows não reconhecer o celular, instale o driver USB apropriado do fabricante.
-5. No PC, execute:
+#### 1. Baixar e verificar o ADB no Windows
+
+O ADB está incluído no **SDK Platform-Tools**; não é necessário instalar o Android Studio. Estas instruções usam o caminho completo do executável, portanto **configurar o PATH é opcional**.
+
+1. Abra a [página oficial de download do Platform-Tools](https://developer.android.com/tools/releases/platform-tools), selecione **Download SDK Platform-Tools for Windows** e siga as instruções de download.
+2. Clique com o botão direito no ZIP baixado e selecione **Extrair Tudo**. Mova a pasta `platform-tools` extraída inteira para `C:\Android`, criando esse diretório se necessário. Mantenha os arquivos juntos, em vez de mover apenas o `adb.exe`.
+3. No Explorador de Arquivos, confirme que o `adb.exe` está em `C:\Android\platform-tools\adb.exe`. Se escolher outro diretório, substitua esse caminho em todos os comandos abaixo.
+4. Abra o PowerShell e execute:
 
    ```powershell
-   adb devices
+   & "C:\Android\platform-tools\adb.exe" version
    ```
 
-6. Desbloqueie o celular e aprove a solicitação de autorização de depuração para o seu computador de confiança. O dispositivo deve aparecer como `device`, e não como `unauthorized` ou `offline`.
+A saída deve incluir `Android Debug Bridge version` e informações de versão. Isso confirma que o ADB funciona no PC; o celular ainda não precisa estar conectado. No PowerShell, o `&` antes do caminho de um executável entre aspas serve para executar esse programa.
+
+#### 2. Habilitar a depuração USB no Android
+
+1. Abra **Configurações → Sobre o telefone** e procure **Número da versão**, às vezes dentro de **Informações do software**.
+2. Toque **sete vezes em Número da versão** e informe o código de desbloqueio do celular, se solicitado.
+3. Volte às configurações, localize **Opções do desenvolvedor** e habilite **Depuração USB**.
+
+Os nomes e a localização dos menus variam conforme o fabricante. Consulte o [guia oficial das opções do desenvolvedor](https://developer.android.com/studio/debug/dev-options) se não os encontrar.
+
+#### 3. Conectar e autorizar o celular
+
+1. Conecte o celular desbloqueado ao PC com um **cabo USB de dados**. Nesta configuração inicial, deixe conectado apenas o dispositivo Android que será usado e feche eventuais emuladores de Android.
+2. No PowerShell, execute:
+
+   ```powershell
+   & "C:\Android\platform-tools\adb.exe" devices
+   ```
+
+3. No celular, aceite a solicitação **Permitir depuração USB?** referente ao seu PC. No seu próprio computador de confiança, você também pode marcar **Sempre permitir a partir deste computador**. Depois, execute novamente o mesmo comando. A [documentação do ADB](https://developer.android.com/tools/adb) explica essa autorização e os estados do dispositivo.
+4. Confirme que o número de série do celular aparece seguido de **`device`**:
 
    ```text
    List of devices attached
    YOUR_DEVICE_SERIAL    device
    ```
 
-7. Conecte o aplicativo Remote Play do Android ao console e confirme que consegue operá-lo normalmente pelos controles na tela.
+`YOUR_DEVICE_SERIAL` é um exemplo: a saída real mostra o identificador do seu dispositivo. Quando ele aparecer como `device`, instale ou abra o aplicativo oficial PS Remote Play no Android, entre na sua conta, conecte ao console e confira se os controles na tela funcionam.
+
+#### Se o ADB não detectar ou autorizar o celular
+
+| O que aparece | O que verificar |
+| --- | --- |
+| O PowerShell não encontra `adb.exe` | Confira o diretório de extração e o caminho completo. Use o `&` e as aspas mostrados acima. |
+| Apenas `List of devices attached`, sem um dispositivo abaixo | Desbloqueie o celular, confirme que a depuração USB está habilitada e teste outro cabo de dados ou outra porta USB. Se necessário, instale o [driver USB do fabricante](https://developer.android.com/studio/run/oem-usb). |
+| `unauthorized` | Aceite a solicitação de depuração no celular. Se ela não aparecer, reconecte o cabo USB com a tela desbloqueada. |
+| `offline` | Reconecte o celular e reinicie o servidor ADB com os comandos abaixo. |
+| Mais de um dispositivo ou emulador | Desconecte os dispositivos extras e feche os emuladores antes de continuar. |
+
+Se a conexão continuar como `offline` ou o ADB parar de responder, interrompa qualquer tentativa de pular corda em execução e reinicie o servidor:
+
+```powershell
+& "C:\Android\platform-tools\adb.exe" kill-server
+& "C:\Android\platform-tools\adb.exe" start-server
+& "C:\Android\platform-tools\adb.exe" devices
+```
+
+Aguarde o celular aparecer como **`device`** antes de testar o script de pular corda.
+
+<details>
+<summary>Opcional: adicionar o ADB ao PATH</summary>
+
+O PATH é a lista de diretórios em que o Windows procura programas quando você digita um comando. Adicionar o Platform-Tools permite usar `adb` em vez do caminho completo.
+
+1. No menu Iniciar do Windows, pesquise por **Editar variáveis de ambiente para sua conta** e abra essa opção.
+2. Nas variáveis do seu usuário, selecione **Path → Editar → Novo**.
+3. Adicione `C:\Android\platform-tools` (o diretório que contém `adb.exe`, não o executável). Mantenha as entradas existentes e confirme as janelas.
+4. Feche e abra novamente o PowerShell e confira:
+
+   ```powershell
+   adb version
+   adb devices
+   ```
+
+Depois disso, você pode omitir `--adb` ao executar `rope_jumper.py`. Os comandos com caminho completo deste guia continuam funcionando.
+
+</details>
 
 O cabo USB é usado pelo ADB para conectar o PC ao celular. Já a sessão do Remote Play entre o celular e o console usa a rede. Não é necessário fazer root no celular, emular um DualSense nem usar um cliente de Remote Play de terceiros.
 
@@ -79,7 +141,7 @@ As coordenadas padrão, `811, 1664`, são do celular usado no teste original. El
 Verifique se um único comando funciona em uma tela segura do jogo, como a posição inicial do minijogo:
 
 ```powershell
-adb shell input swipe 811 1664 811 1664 133
+& "C:\Android\platform-tools\adb.exe" shell input swipe 811 1664 811 1664 133
 ```
 
 Substitua os dois pares de coordenadas pelos seus valores. Esse comando mantém um toque parado por **133 ms**, sem deslizar. O aplicativo PS Remote Play o converte em um pressionamento de botão do controle. Se isso não provocar a ação esperada, resolva o problema de coordenadas ou de entrada antes de testar o algoritmo.
@@ -89,10 +151,10 @@ Substitua os dois pares de coordenadas pelos seus valores. Esse comando mantém 
 1. Leve Vivi até as meninas que pulam corda em Alexandria.
 2. Aceite o desafio e avance o diálogo manualmente até o contador mostrar **0** e o balão de exclamação acima do Vivi indicar que o jogo está pronto para o primeiro salto.
 3. Deixe o aplicativo oficial PS Remote Play em primeiro plano no celular, com o botão virtual X visível.
-4. Execute o script no PC:
+4. No PowerShell, abra o diretório do repositório (a pasta que contém `rope_jumper.py`) e execute o script. Use as coordenadas do seu botão e, se necessário, substitua o caminho do ADB:
 
    ```powershell
-   python rope_jumper.py --x 811 --y 1664
+   python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664
    ```
 
 5. Pressione Enter no terminal para iniciar uma contagem regressiva de cinco segundos. Não pressione X por conta própria nem interaja com o celular durante a tentativa.
@@ -114,7 +176,7 @@ Uma sequência normal de 1.000 saltos leva cerca de **6 minutos e 55 segundos** 
 Por exemplo:
 
 ```powershell
-python rope_jumper.py --x 811 --y 1664 --delay 10
+python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --x 811 --y 1664 --delay 10
 python rope_jumper.py --adb "C:\Android\platform-tools\adb.exe" --serial YOUR_DEVICE_SERIAL --x 811 --y 1664
 python rope_jumper.py --help
 ```
