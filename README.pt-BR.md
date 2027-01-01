@@ -349,14 +349,14 @@ O ajuste relatado fica aproximadamente **0,000065970 Hz abaixo** da frequência 
 
 A frequência fracionária é **uma taxa de agendamento sustentada pelos testes** nessa configuração. O valor 30000/1001 não foi encontrado como uma constante literal na DLL da Steam; seu uso é respaldado pelas medições e pela tentativa bem-sucedida.
 
-O agendamento de 30 Hz se adianta em relação ao modelo bem-sucedido: cerca de 52,8 ms na pontuação 100, 134,4 ms na pontuação 300, 414 ms no comando que autoriza o salto 1.000 e 814 ms no comando que autoriza o salto 2.000. Essa diferença basta para sair de uma janela válida de entrada.
+O agendamento de 30 Hz se adianta em relação ao modelo bem-sucedido: cerca de 52,8 ms na pontuação 100, 134,4 ms na pontuação 300, 414 ms no comando que autoriza o salto 1.000 e 1.214 ms no comando que autoriza o salto 3.000. Essa diferença basta para sair de uma janela válida de entrada.
 
 <p align="center">
   <a href="Images/accumulated-error.svg">
-    <img src="Images/accumulated-error.svg" alt="Antecipação prevista do agendamento de 30 Hz em relação ao modelo de 30000/1001 Hz ao longo de 2000 saltos" width="100%">
+    <img src="Images/accumulated-error.svg" alt="Antecipação prevista do agendamento de 30 Hz em relação ao modelo de 30000/1001 Hz ao longo de 3.000 saltos" width="100%">
   </a>
   <br>
-  <em>Desvio calculado entre relógios, não variação medida na entrega. Os dois agendamentos compartilham X0 e os mesmos ticks lógicos. O eixo horizontal identifica o salto autorizado (pontuação atual + 1): cerca de 134 ms no salto 300, 414 ms no salto 1.000 e 814 ms no salto 2.000. Isso explica a diferença de indexação em relação à pontuação 300 no texto acima.</em>
+  <em>Desvio calculado entre relógios, não variação medida na entrega. Os dois agendamentos compartilham X0 e os mesmos ticks lógicos. O eixo horizontal identifica o salto autorizado (pontuação atual + 1): cerca de 134 ms no salto 300, 414 ms no salto 1.000 e 1.214 ms no salto 3.000.</em>
 </p>
 
 ### Agendamento absoluto
@@ -385,22 +385,22 @@ X0 inicia o jogo e não tem uma linha no CSV. A coluna `score` é o placar previ
 | `center_tick` | Ponto médio exato `(first_tick + last_tick) / 2`, que pode ser um tick inteiro ou meio tick. Esse é o alvo do agendamento. |
 | `target_ns` | Instante-alvo absoluto **em nanossegundos desde X0**, calculado a partir de `center_tick` na frequência racional exata de **30000/1001 Hz**, com um único arredondamento final para inteiro. |
 
-A tabela abaixo reúne os exemplos de agendamento e a referência CSV. Suas cinco primeiras colunas reproduzem exatamente os valores do arquivo, mantendo o ponto decimal e os números sem separador de milhar. A coluna adicional **Tempo desde X0 (ms)** converte `target_ns` para milissegundos, arredondados a três casas decimais para facilitar a leitura; ela não é um campo do CSV. Os exemplos abrangem as primeiras janelas, as transições de velocidade, a seção alternada e a faixa posterior de velocidade constante.
+A tabela abaixo reúne os exemplos de agendamento e a referência CSV. Suas cinco primeiras colunas preservam os valores numéricos do arquivo. A coluna adicional **Tempo desde X0 (ms)** converte `target_ns` para milissegundos, arredondados a três casas decimais para facilitar a leitura; ela não é um campo do CSV. Os exemplos abrangem as primeiras janelas, as transições de velocidade, a seção alternada e a faixa posterior de velocidade constante.
 
 | `score` | `first_tick` | `last_tick` | `center_tick` | `target_ns` | Tempo desde X0 (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 23 | 32 | 27.5 | 917583333 | 917,583 |
-| 2 | 43 | 52 | 47.5 | 1584916667 | 1.584,917 |
-| 19 | 383 | 392 | 387.5 | 12929583333 | 12.929,583 |
-| 20 | 402 | 409 | 405.5 | 13530183333 | 13.530,183 |
-| 50 | 881 | 887 | 884 | 29496133333 | 29.496,133 |
-| 100 | 1580 | 1586 | 1583 | 52819433333 | 52.819,433 |
-| 200 | 2880 | 2884 | 2882 | 96162733333 | 96.162,733 |
-| 201 | 2890 | 2896 | 2893 | 96529766667 | 96.529,767 |
-| 300 | 4029 | 4034 | 4031.5 | 134517716667 | 134.517,717 |
-| 301 | 4041 | 4046 | 4043.5 | 134918116667 | 134.918,117 |
-| 999 | 12417 | 12422 | 12419.5 | 414397316667 | 414.397,317 |
-| 3000 | 36429 | 36434 | 36431.5 | 1215597716667 | 1.215.597,717 |
+| 1 | 23 | 32 | 27,5 | 917.583.333 | 917,583 |
+| 2 | 43 | 52 | 47,5 | 1.584.916.667 | 1.584,917 |
+| 19 | 383 | 392 | 387,5 | 12.929.583.333 | 12.929,583 |
+| 20 | 402 | 409 | 405,5 | 13.530.183.333 | 13.530,183 |
+| 50 | 881 | 887 | 884 | 29.496.133.333 | 29.496,133 |
+| 100 | 1.580 | 1.586 | 1.583 | 52.819.433.333 | 52.819,433 |
+| 200 | 2.880 | 2.884 | 2.882 | 96.162.733.333 | 96.162,733 |
+| 201 | 2.890 | 2.896 | 2.893 | 96.529.766.667 | 96.529,767 |
+| 300 | 4.029 | 4.034 | 4.031,5 | 134.517.716.667 | 134.517,717 |
+| 301 | 4.041 | 4.046 | 4.043,5 | 134.918.116.667 | 134.918,117 |
+| 999 | 12.417 | 12.422 | 12.419,5 | 414.397.316.667 | 414.397,317 |
+| 3.000 | 36.429 | 36.434 | 36.431,5 | 1.215.597.716.667 | 1.215.597,717 |
 
 O modelo prevê que o salto 1.000 seja contabilizado no tick 12.425, aproximadamente 414,581 segundos após X0.
 

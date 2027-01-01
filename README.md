@@ -348,14 +348,14 @@ The reported fit is approximately **0.000065970 Hz below** the model's frequency
 
 The fractional frequency is **a scheduling rate supported by tests** in this setup. The value 30000/1001 was not found as a literal constant in the Steam DLL; its use is supported by the measurements and the successful run.
 
-The 30 Hz schedule runs too early relative to the successful model: about 52.8 ms by score 100, 134.4 ms by score 300, 414 ms by the command that authorizes jump 1,000, and 814 ms by the command that authorizes jump 2,000. That difference is sufficient to leave a valid input window.
+The 30 Hz schedule runs too early relative to the successful model: about 52.8 ms by score 100, 134.4 ms by score 300, 414 ms by the command that authorizes jump 1,000, and 1,214 ms by the command that authorizes jump 3,000. That difference is sufficient to leave a valid input window.
 
 <p align="center">
   <a href="Images/accumulated-error.svg">
-    <img src="Images/accumulated-error.svg" alt="Predicted advance of a 30 Hz schedule relative to the 30000/1001 Hz model over 2000 jumps" width="100%">
+    <img src="Images/accumulated-error.svg" alt="Predicted advance of a 30 Hz schedule relative to the 30000/1001 Hz model over 3,000 jumps" width="100%">
   </a>
   <br>
-  <em>Calculated clock drift, not measured delivery jitter. Both schedules share X0 and the same logical ticks. The horizontal axis identifies the jump being authorized (current score + 1): about 134 ms at jump 300, 414 ms at jump 1,000 and 814 ms at jump 2,000. This explains the indexing difference from score 300 in the text above.</em>
+  <em>Calculated clock drift, not measured delivery jitter. Both schedules share X0 and the same logical ticks. The horizontal axis identifies the jump being authorized (current score + 1): about 134 ms at jump 300, 414 ms at jump 1,000 and 1,214 ms at jump 3,000.</em>
 </p>
 
 ### Absolute scheduling
@@ -384,22 +384,22 @@ X0 initiates the game and has no row in the CSV. The `score` column is the predi
 | `center_tick` | Exact midpoint `(first_tick + last_tick) / 2`, which can be an integer or a half tick. This is the scheduled target. |
 | `target_ns` | Absolute target time **in nanoseconds since X0**, calculated from `center_tick` at the exact rational frequency **30000/1001 Hz**, with a single final rounding to an integer. |
 
-The table below brings the scheduling examples and CSV reference together. Its first five columns reproduce the file's values exactly, retaining its decimal point and ungrouped numbers. The additional **Time since X0 (ms)** column converts `target_ns` to milliseconds, rounded to three decimal places for readability; it is not a CSV field. The examples cover the first windows, the speed transitions, the alternating section and the later constant-speed range.
+The table below brings the scheduling examples and CSV reference together. Its first five columns preserve the file's numerical values. The additional **Time since X0 (ms)** column converts `target_ns` to milliseconds, rounded to three decimal places for readability; it is not a CSV field. The examples cover the first windows, the speed transitions, the alternating section and the later constant-speed range.
 
 | `score` | `first_tick` | `last_tick` | `center_tick` | `target_ns` | Time since X0 (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 23 | 32 | 27.5 | 917583333 | 917.583 |
-| 2 | 43 | 52 | 47.5 | 1584916667 | 1,584.917 |
-| 19 | 383 | 392 | 387.5 | 12929583333 | 12,929.583 |
-| 20 | 402 | 409 | 405.5 | 13530183333 | 13,530.183 |
-| 50 | 881 | 887 | 884 | 29496133333 | 29,496.133 |
-| 100 | 1580 | 1586 | 1583 | 52819433333 | 52,819.433 |
-| 200 | 2880 | 2884 | 2882 | 96162733333 | 96,162.733 |
-| 201 | 2890 | 2896 | 2893 | 96529766667 | 96,529.767 |
-| 300 | 4029 | 4034 | 4031.5 | 134517716667 | 134,517.717 |
-| 301 | 4041 | 4046 | 4043.5 | 134918116667 | 134,918.117 |
-| 999 | 12417 | 12422 | 12419.5 | 414397316667 | 414,397.317 |
-| 3000 | 36429 | 36434 | 36431.5 | 1215597716667 | 1,215,597.717 |
+| 1 | 23 | 32 | 27.5 | 917,583,333 | 917.583 |
+| 2 | 43 | 52 | 47.5 | 1,584,916,667 | 1,584.917 |
+| 19 | 383 | 392 | 387.5 | 12,929,583,333 | 12,929.583 |
+| 20 | 402 | 409 | 405.5 | 13,530,183,333 | 13,530.183 |
+| 50 | 881 | 887 | 884 | 29,496,133,333 | 29,496.133 |
+| 100 | 1,580 | 1,586 | 1,583 | 52,819,433,333 | 52,819.433 |
+| 200 | 2,880 | 2,884 | 2,882 | 96,162,733,333 | 96,162.733 |
+| 201 | 2,890 | 2,896 | 2,893 | 96,529,766,667 | 96,529.767 |
+| 300 | 4,029 | 4,034 | 4,031.5 | 134,517,716,667 | 134,517.717 |
+| 301 | 4,041 | 4,046 | 4,043.5 | 134,918,116,667 | 134,918.117 |
+| 999 | 12,417 | 12,422 | 12,419.5 | 414,397,316,667 | 414,397.317 |
+| 3,000 | 36,429 | 36,434 | 36,431.5 | 1,215,597,716,667 | 1,215,597.717 |
 
 The model predicts jump 1,000 being counted at tick 12,425, approximately 414.581 seconds after X0.
 
