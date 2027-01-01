@@ -32,10 +32,9 @@ Open PowerShell in the repository directory:
 
 ```powershell
 python --version
-python -m pip install -r requirements.txt
 ```
 
-The `requirements.txt` file lists no third-party Python packages, so the installation command is optional. The **ADB executable must be installed separately**.
+The script uses only the Python standard library; no packages need to be installed with pip. The **ADB executable must be installed separately**.
 
 ### Set up Android and ADB
 

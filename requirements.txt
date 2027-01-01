@@ -1,8 +1,0 @@
-# Python 3.11 or newer.
-# The final implementation uses only the Python standard library.
-# No packages need to be installed with pip.
-#
-# External dependency (not a PyPI package):
-# Android Debug Bridge (adb), included in Android SDK Platform Tools.
-# https://developer.android.com/tools/releases/platform-tools
-# See README.md for Android, USB debugging and PS Remote Play setup.
