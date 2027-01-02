@@ -667,7 +667,7 @@ Small variations are absorbed by the window's margin, provided they do not excee
 
 **What Septomor and QueueTip achieved through empirical investigation is impressive.** Through observation, timing measurements and repeated tests, they identified fundamental properties of the minigame and developed solutions capable of reaching 1,000 jumps, despite the limitations of the available tools.
 
-RopeJumpFF9 derives periods, transitions and authorization windows from the game's internal rules, without empirical approximations of the jump intervals. Experiments remain necessary to validate the effective frequency and command transport. Absolute deadlines calculated from X0 avoid accumulated rounding, and targeting window centers maximizes the mathematical margin for early and late inputs. Reliable command delivery remains indispensable.
+RopeJumpFF9 derives periods, transitions and authorization windows from the game's internal rules, without empirical approximations of the jump intervals. Absolute deadlines calculated from X0 avoid accumulated rounding, and targeting window centers maximizes the mathematical margin for early and late inputs. Reliable command delivery remains indispensable.
 
 ## Adapting the algorithm to another input method
 

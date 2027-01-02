@@ -668,7 +668,7 @@ Pequenas variações são absorvidas pela margem da janela, desde que não a ult
 
 **É impressionante o que Septomor e QueueTip conseguiram alcançar por meio de avaliações empíricas.** A partir de observações, medições temporais e testes repetidos, identificaram propriedades fundamentais do minijogo e desenvolveram soluções capazes de atingir 1.000 saltos, apesar das limitações das ferramentas disponíveis.
 
-O RopeJumpFF9 deriva os períodos, as transições e as janelas de autorização das regras internas do jogo, sem aproximações empíricas dos intervalos de salto. A experimentação continua necessária para validar a frequência efetiva e o transporte dos comandos. Deadlines absolutos calculados a partir de X0 evitam a acumulação de arredondamentos, e mirar os centros das janelas maximiza a margem matemática para antecipações e atrasos. A confiabilidade da transmissão dos comandos continua indispensável.
+O RopeJumpFF9 deriva os períodos, as transições e as janelas de autorização das regras internas do jogo, sem aproximações empíricas dos intervalos de salto. Deadlines absolutos calculados a partir de X0 evitam a acumulação de arredondamentos, e mirar os centros das janelas maximiza a margem matemática para antecipações e atrasos. A confiabilidade da transmissão dos comandos continua indispensável.
 
 ## Adaptação do algoritmo para outro método de entrada
 
